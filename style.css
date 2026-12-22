@@ -668,22 +668,14 @@ a:hover {
 }
 
 /* ==========================================================================
-   Editorial Band: About Media & X Highlights
+   Editorial Band: About Media & Projects / Links
    ========================================================================== */
 
 .editorial-band {
-  padding-block: var(--space-md) var(--space-xl);
+  padding-block: var(--space-md) var(--space-lg);
 }
 
-.editorial-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.about-panel,
-.sns-panel {
+.about-panel {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -736,66 +728,103 @@ a:hover {
   color: var(--color-ink-muted);
 }
 
-.sns-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
+/* Projects & Links */
+.links-section {
+  padding-block: var(--space-sm) var(--space-xl);
 }
 
-.sns-badge {
-  flex-shrink: 0;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-size: 0.76rem;
-  font-weight: 700;
-}
-
-.sns-list {
+.links-inner {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1.1rem;
 }
 
-.sns-card {
-  padding: 1rem 1.1rem;
-  border-radius: 10px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-}
-
-.sns-meta {
+.links-header {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
+  flex-direction: column;
+  gap: 0.1rem;
 }
 
-.sns-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--color-ink-secondary);
-}
-
-.sns-tag {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--color-primary);
-}
-
-.sns-text {
-  margin: 0 0 0.5rem;
-  font-size: 0.88rem;
-  line-height: 1.62;
+.links-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   color: var(--color-ink);
 }
 
-.sns-note {
+.site-links-list {
+  list-style: none;
   margin: 0;
-  font-size: 0.76rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.site-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.54rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.site-link-btn:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.14);
+  text-decoration: none;
+}
+
+.site-link-btn.is-disabled {
+  border-style: dashed;
+  border-color: var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-ink-muted);
+  box-shadow: none;
+  cursor: default;
+}
+
+.site-link-btn.is-disabled:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-ink-muted);
+  transform: none;
+  box-shadow: none;
+}
+
+.site-link-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.site-link-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-border);
   color: var(--color-ink-muted);
 }
 
@@ -1011,7 +1040,6 @@ a:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .editorial-grid,
   .footer-inner {
     grid-template-columns: 1fr;
   }
@@ -1035,7 +1063,6 @@ a:hover {
   }
 
   .about-panel,
-  .sns-panel,
   .modal-surface {
     padding: 1.35rem;
   }

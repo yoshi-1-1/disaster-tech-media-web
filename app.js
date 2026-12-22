@@ -1,6 +1,19 @@
 (() => {
   "use strict";
 
+  /**
+   * Projects & Links の一元管理定数
+   * url を "#" に設定した項目は無効表示（準備中）になります。実URLへ差し替えると自動で有効リンクになります。
+   */
+  const SITE_LINKS = [
+    { id: "x", label: "X", url: "https://x.com/Fighting_Disast", icon: "x" },
+    { id: "qiita", label: "Qiita", url: "https://qiita.com/YOSHI119", icon: "article" },
+    { id: "note", label: "note", url: "#", icon: "note" }, // 準備中：公開URL確定後に差し替え
+    { id: "github", label: "GitHub", url: "https://github.com/yoshi-1-1", icon: "github" },
+    { id: "portfolio", label: "Portfolio", url: "https://yoshi-1-1.github.io/", icon: "globe" },
+    { id: "bousai-tech-radar", label: "bousai-tech-radar", url: "https://github.com/yoshi-1-1/bousai-tech-radar", icon: "radar" }
+  ];
+
   const state = {
     articles: [],
     activeCategory: "すべて",
@@ -17,6 +30,7 @@
     searchInput: document.getElementById("search-input"),
     searchClear: document.getElementById("search-clear"),
     resetFilters: document.getElementById("reset-filters"),
+    siteLinksList: document.getElementById("site-links-list"),
     modal: document.getElementById("article-modal"),
     modalBadges: document.getElementById("modal-badges"),
     modalTitle: document.getElementById("modal-title"),
@@ -317,6 +331,153 @@
     });
   }
 
+  /**
+   * XSS対策：SVGアイコンも生HTML文字列を注入せず createElementNS で安全に構築
+   */
+  function createLinkIconSvg(iconName) {
+    const svgNs = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNs, "svg");
+    svg.setAttribute("class", "site-link-icon");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+
+    const addEl = (tag, attrs) => {
+      const node = document.createElementNS(svgNs, tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      svg.appendChild(node);
+    };
+
+    switch (iconName) {
+      case "x":
+        addEl("path", {
+          d: "M4 4l16 16M20 4L4 20",
+          stroke: "currentColor",
+          "stroke-width": "2",
+          "stroke-linecap": "round"
+        });
+        break;
+      case "article":
+        addEl("rect", {
+          x: "4",
+          y: "3.5",
+          width: "16",
+          height: "17",
+          rx: "2.5",
+          stroke: "currentColor",
+          "stroke-width": "1.8"
+        });
+        addEl("path", {
+          d: "M8 9h8M8 13h8M8 17h5",
+          stroke: "currentColor",
+          "stroke-width": "1.8",
+          "stroke-linecap": "round"
+        });
+        break;
+      case "note":
+        addEl("path", {
+          d: "M5 4.5h14v15H5z",
+          stroke: "currentColor",
+          "stroke-width": "1.8",
+          "stroke-linejoin": "round"
+        });
+        addEl("path", {
+          d: "M9 9.5h6M9 13.5h4",
+          stroke: "currentColor",
+          "stroke-width": "1.8",
+          "stroke-linecap": "round"
+        });
+        break;
+      case "github":
+        addEl("path", {
+          d: "M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22",
+          stroke: "currentColor",
+          "stroke-width": "1.7",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round"
+        });
+        break;
+      case "globe":
+        addEl("circle", {
+          cx: "12",
+          cy: "12",
+          r: "8.5",
+          stroke: "currentColor",
+          "stroke-width": "1.8"
+        });
+        addEl("path", {
+          d: "M3.8 12h16.4M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z",
+          stroke: "currentColor",
+          "stroke-width": "1.6"
+        });
+        break;
+      case "radar":
+      default:
+        addEl("circle", {
+          cx: "12",
+          cy: "12",
+          r: "8.5",
+          stroke: "currentColor",
+          "stroke-width": "1.8"
+        });
+        addEl("circle", {
+          cx: "12",
+          cy: "12",
+          r: "4.2",
+          stroke: "currentColor",
+          "stroke-width": "1.6"
+        });
+        addEl("path", {
+          d: "M12 12l5.5-5.5",
+          stroke: "currentColor",
+          "stroke-width": "1.8",
+          "stroke-linecap": "round"
+        });
+        break;
+    }
+
+    return svg;
+  }
+
+  function renderSiteLinks() {
+    if (!els.siteLinksList) {
+      return;
+    }
+    clearNode(els.siteLinksList);
+
+    const fragment = document.createDocumentFragment();
+    SITE_LINKS.forEach((item) => {
+      const li = createEl("li");
+      const safeUrl = item.url === "#" ? null : getSafeExternalUrl(item.url);
+
+      if (safeUrl) {
+        const anchor = createEl("a", "site-link-btn");
+        anchor.href = safeUrl;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.append(
+          createLinkIconSvg(item.icon),
+          createEl("span", "site-link-label", item.label)
+        );
+        li.appendChild(anchor);
+      } else {
+        const disabled = createEl("span", "site-link-btn is-disabled");
+        disabled.setAttribute("aria-disabled", "true");
+        disabled.title = "リンク準備中（web/app.js の SITE_LINKS で差し替え可能）";
+        disabled.append(
+          createLinkIconSvg(item.icon),
+          createEl("span", "site-link-label", item.label),
+          createEl("span", "site-link-status", "準備中")
+        );
+        li.appendChild(disabled);
+      }
+
+      fragment.appendChild(li);
+    });
+
+    els.siteLinksList.appendChild(fragment);
+  }
+
   function showLoadError(message) {
     els.errorBanner.textContent = message;
     els.errorBanner.hidden = false;
@@ -329,6 +490,7 @@
 
   async function init() {
     bindEvents();
+    renderSiteLinks();
     try {
       const response = await fetch("./data/articles.json", { cache: "no-store" });
       if (!response.ok) {
