@@ -27,6 +27,34 @@
     "is_sample": false
   },
   {
+    "id": "article-002",
+    "slug": "article-002-fred-flooded-road-dataset",
+    "title": "冠水道路に特化した自動運転向けマルチモーダルデータセット「FRED」の概要（arXiv:2605.22018）",
+    "date": "2026-12-22",
+    "category": "ロボティクス",
+    "tags": [
+      "防災テック",
+      "自動運転",
+      "冠水検知",
+      "LiDAR",
+      "データセット",
+      "SLAM"
+    ],
+    "summary": "冠水した道路環境での自動運転・水害ハザード検知を対象としたマルチモーダルデータセット「FRED」（arXiv:2605.22018 v3）のセンサー構成、収録条件、公開形式、防災上の意義を一次情報（アブストラクト）に基づき整理します。",
+    "highlights": [
+      "2.3 MPカメラ、64ビーム360度LiDAR、RTK GNSS補正付きIMUを用い、5つの異なる地点で洪水発生中・発生後と乾燥時のデータを収録。",
+      "セマンティックラベルと位置・速度情報を備え、単一センサー／センサーフュージョンの水害検知や自己位置推定・SLAMの評価に対応。",
+      "既存ツール連携向けのKITTIスタイル形式と、直接リプレイ可能なRTMaps形式の2形式で公開。"
+    ],
+    "source_name": "arXiv (cs.CV / cs.AI / cs.RO) - Connor Malone et al.",
+    "source_url": "https://arxiv.org/abs/2605.22018",
+    "include_jp_context": false,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false
+  },
+  {
     "id": "article-002-sample",
     "slug": "sample-autonomous-drone-disaster-survey",
     "title": "[サンプル] 孤立地域の被災状況を遠隔把握する自律飛行ドローンの海外実証と、国内運用の確認ポイント",
