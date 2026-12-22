@@ -1,5 +1,34 @@
 [
   {
+    "id": "article-004",
+    "slug": "article-004-wmo-ew4all-institutions",
+    "title": "早期警戒システムを機能させる制度設計：WMO「EW4All」事例集パート2の概要（PreventionWeb）",
+    "date": "2026-12-22",
+    "published": "2026-12-22T13:25:00+00:00",
+    "category": "AI・予測",
+    "tags": [
+      "防災テック",
+      "早期警戒システム",
+      "MHEWS",
+      "EW4All",
+      "WMO",
+      "ガバナンス"
+    ],
+    "summary": "観測・予測技術だけでは機能しない早期警戒システム（MHEWS）を支える「法制度・組織体制・資金計画」の重要性を、WMOプロジェクト4地域の事例（ギニア・セーシェル・ベリーズ・太平洋島嶼国）から整理したUNDRR PreventionWeb記事の要点を紹介します。",
+    "highlights": [
+      "効果的なMHEWSは科学技術や観測機器だけでなく、法制度・明確な責任分担・強固な組織体制・持続可能な資金調達が不可欠。",
+      "EW4All事例集パート2では、ギニア・セーシェル・ベリーズ・太平洋SIDSの4地域における制度強化の取り組みを整理。",
+      "2027年に向けた推進では、観測・データ共有・予測・警報投資と並行したガバナンス整備が鍵（PDF全文の数値等は未参照）。"
+    ],
+    "source_name": "PreventionWeb (UNDRR) / WMO",
+    "source_url": "https://www.preventionweb.net/news/wmo-projects-are-building-stronger-institutions-early-warning-systems",
+    "include_jp_context": true,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false
+  },
+  {
     "id": "article-003",
     "slug": "article-003-uav-swarm-of-swarms-resilience",
     "title": "通信途絶・機体損失に耐えるUAV群「Swarm-of-Swarms」設計のシミュレーション検証（arXiv:2612.33938）",
