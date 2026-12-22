@@ -1,5 +1,34 @@
 [
   {
+    "id": "article-003",
+    "slug": "article-003-uav-swarm-of-swarms-resilience",
+    "title": "通信途絶・機体損失に耐えるUAV群「Swarm-of-Swarms」設計のシミュレーション検証（arXiv:2612.33938）",
+    "date": "2026-12-22",
+    "published": "2026-12-22T13:10:00+00:00",
+    "category": "ドローン",
+    "tags": [
+      "防災テック",
+      "ドローン",
+      "UAV群",
+      "レジリエンス",
+      "通信途絶",
+      "arXiv"
+    ],
+    "summary": "機体損失や指揮統制（C2）通信の途絶が起きても任務カバレッジを維持するためのUAV群設計「Swarm-of-Swarms」を、中央集権型フェイルオーバー方式と比較したシミュレーション研究（arXiv:2612.33938）の要点を整理します。",
+    "highlights": [
+      "上位リンクが断絶した条件では、空間分割（K > 1）により +24.1 pp の改善が報告された（エージェントベース・シミュレーション結果）。",
+      "動的再クラスタリング型（SoS-Dyn）は小規模分散（N ≤ 60）や競合リンク下で SS + HB-FO を上回る一方、理想リンク下では中央集権型フェイルオーバーも同等。",
+      "サブ群数の分割しすぎ（K = 30）は中継・競合コストで悪化し、競合リンク下での最適値は K* ∈ [3, 15] と示された。"
+    ],
+    "source_name": "arXiv (cs.RO) - Abhishek Phadke, Neelakshi Majumdar",
+    "source_url": "https://arxiv.org/abs/2612.33938",
+    "include_jp_context": false,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false
+  },
+  {
     "id": "article-001",
     "slug": "article-001-alertcalifornia-ai-wildfire-detection",
     "title": "911通報より先に山火事を見つけるAI監視網「ALERTCalifornia」の仕組みと、日本の防災現場での現実解",
