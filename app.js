@@ -500,9 +500,22 @@
       if (!Array.isArray(data)) {
         throw new Error("Invalid JSON format");
       }
-      state.articles = data;
-      const featured = state.articles.find((item) => item.featured) || state.articles[0];
-      renderHero(featured);
+      const getTimestamp = (item) => {
+        const ts = Date.parse(item.published || item.date || "");
+        return Number.isNaN(ts) ? 0 : ts;
+      };
+      state.articles = [...data].sort((a, b) => {
+        const diff = getTimestamp(b) - getTimestamp(a);
+        if (diff !== 0) {
+          return diff;
+        }
+        const sampleDiff = Number(Boolean(a.is_sample)) - Number(Boolean(b.is_sample));
+        if (sampleDiff !== 0) {
+          return sampleDiff;
+        }
+        return String(b.id || "").localeCompare(String(a.id || ""), undefined, { numeric: true });
+      });
+      renderHero(state.articles[0]);
       renderArticles();
     } catch {
       showLoadError(
