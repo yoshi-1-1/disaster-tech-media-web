@@ -2,17 +2,12 @@
   "use strict";
 
   /**
-   * Projects & Links の一元管理定数
-   * url を "#" に設定した項目は無効表示（準備中）になります。実URLへ差し替えると自動で有効リンクになります。
+   * Projects & Links の一元管理定数（メディア専用アカウント用）
+   * 有効な http(s) URL が 0 件の間はセクション全体を非表示にします。
+   * 追加例（任意で icon: "x" | "article" | "note" | "github" | "globe" | "radar" も指定可）:
    */
-  const SITE_LINKS = [
-    { id: "x", label: "X", url: "https://x.com/Fighting_Disast", icon: "x" },
-    { id: "qiita", label: "Qiita", url: "https://qiita.com/YOSHI119", icon: "article" },
-    { id: "note", label: "note", url: "#", icon: "note" }, // 準備中：公開URL確定後に差し替え
-    { id: "github", label: "GitHub", url: "https://github.com/yoshi-1-1", icon: "github" },
-    { id: "portfolio", label: "Portfolio", url: "https://yoshi-1-1.github.io/", icon: "globe" },
-    { id: "bousai-tech-radar", label: "bousai-tech-radar", url: "https://github.com/yoshi-1-1/bousai-tech-radar", icon: "radar" }
-  ];
+  // { label: "X", url: "https://x.com/<media_account>", description: "更新通知" }
+  const SITE_LINKS = [];
 
   const state = {
     articles: [],
@@ -30,6 +25,7 @@
     searchInput: document.getElementById("search-input"),
     searchClear: document.getElementById("search-clear"),
     resetFilters: document.getElementById("reset-filters"),
+    siteLinksSection: document.getElementById("links-section"),
     siteLinksList: document.getElementById("site-links-list"),
     modal: document.getElementById("article-modal"),
     modalBadges: document.getElementById("modal-badges"),
@@ -445,33 +441,36 @@
     }
     clearNode(els.siteLinksList);
 
+    const validLinks = SITE_LINKS
+      .map((item) => ({
+        item,
+        safeUrl: item && item.url !== "#" ? getSafeExternalUrl(item.url) : null
+      }))
+      .filter((entry) => entry.safeUrl !== null && entry.item.label);
+
+    if (els.siteLinksSection) {
+      els.siteLinksSection.hidden = validLinks.length === 0;
+    }
+    if (validLinks.length === 0) {
+      return;
+    }
+
     const fragment = document.createDocumentFragment();
-    SITE_LINKS.forEach((item) => {
+    validLinks.forEach(({ item, safeUrl }) => {
       const li = createEl("li");
-      const safeUrl = item.url === "#" ? null : getSafeExternalUrl(item.url);
-
-      if (safeUrl) {
-        const anchor = createEl("a", "site-link-btn");
-        anchor.href = safeUrl;
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
-        anchor.append(
-          createLinkIconSvg(item.icon),
-          createEl("span", "site-link-label", item.label)
-        );
-        li.appendChild(anchor);
-      } else {
-        const disabled = createEl("span", "site-link-btn is-disabled");
-        disabled.setAttribute("aria-disabled", "true");
-        disabled.title = "リンク準備中（web/app.js の SITE_LINKS で差し替え可能）";
-        disabled.append(
-          createLinkIconSvg(item.icon),
-          createEl("span", "site-link-label", item.label),
-          createEl("span", "site-link-status", "準備中")
-        );
-        li.appendChild(disabled);
+      const anchor = createEl("a", "site-link-btn");
+      anchor.href = safeUrl;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      if (typeof item.description === "string" && item.description.trim() !== "") {
+        anchor.title = item.description.trim();
+        anchor.setAttribute("aria-label", `${item.label}（${item.description.trim()}）`);
       }
-
+      anchor.append(
+        createLinkIconSvg(item.icon || "globe"),
+        createEl("span", "site-link-label", item.label)
+      );
+      li.appendChild(anchor);
       fragment.appendChild(li);
     });
 
