@@ -1,5 +1,35 @@
 [
   {
+    "id": "article-005",
+    "slug": "article-005-wildfire-remote-sensing-datasets",
+    "title": "山火事リモートセンシングデータセットの分断課題と標準化論点：PreventionWeb掲載セッションの概要",
+    "date": "2026-12-22",
+    "published": "2026-12-22T22:08:00+00:00",
+    "category": "GIS・衛星",
+    "tags": [
+      "防災テック",
+      "GIS・衛星",
+      "山火事",
+      "リモートセンシング",
+      "SAR",
+      "STAC",
+      "FAIR原則"
+    ],
+    "summary": "地球観測（EO）由来の山火事データセットが増える一方、用途・地域ごとの分断が再現性や相互運用性を妨げている課題を整理したPreventionWeb掲載セッション（光学・熱赤外・ハイパースペクトル・SAR・LiDAR、STACカタログ、データキューブ等）の論点を紹介します。",
+    "highlights": [
+      "山火事EOデータセットは用途特化・地域限定の分断が進み、比較可能性・相互運用性・再現性の障壁になっている。",
+      "航空機・極軌道/静止衛星による光学・熱赤外・ハイパースペクトル・SAR・LiDARのマルチセンサー統合が主題。",
+      "配布・保守の重点論点として、FAIR原則準拠のデータ管理、STACカタログ、地理空間データキューブが挙げられている。"
+    ],
+    "source_name": "PreventionWeb (UNDRR)",
+    "source_url": "https://www.preventionweb.net/news/remote-sensing-derived-datasets-wildfires-data-acquisition-and-fusion-dataset-curation",
+    "include_jp_context": false,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false
+  },
+  {
     "id": "article-004",
     "slug": "article-004-wmo-ew4all-institutions",
     "title": "早期警戒システムを機能させる制度設計：WMO「EW4All」事例集パート2の概要（PreventionWeb）",
