@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bosai Tech Journal（仮）| 海外の防災テック一次情報を日本の現場目線で読み解く</title>
+  <meta name="description" content="AI・ドローン・GIS・衛星・ロボティクスなど、英語圏の防災テック一次情報を日本語でわかりやすく解説し、日本の災害現場や個人の備えでの実用性を検証する専門メディアのプロトタイプ。">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- スティッキーヘッダー -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <a href="./index.html" class="brand" aria-label="Bosai Tech Journal ホーム">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="#0066FF" />
+            <circle cx="14" cy="14" r="7.5" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.45" />
+            <circle cx="14" cy="14" r="3.2" fill="#FFFFFF" />
+            <path d="M14 4.5V8M14 20V23.5M4.5 14H8M20 14H23.5" stroke="#00D1FF" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Bosai Tech Journal</span>
+            <span class="brand-sub">防災テック一次情報メディア（プロトタイプ）</span>
+          </span>
+        </a>
+
+        <form class="search-form" role="search" id="search-form" aria-label="記事検索">
+          <label for="search-input" class="visually-hidden">キーワードで記事を検索</label>
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="キーワード検索（例：AI、ドローン、衛星）"
+            autocomplete="off"
+          >
+          <button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア" hidden>×</button>
+        </form>
+      </div>
+
+      <nav class="category-nav" aria-label="カテゴリ絞り込み">
+        <ul class="category-list" id="category-list">
+          <li><button type="button" class="category-btn is-active" data-category="すべて" aria-pressed="true">すべて</button></li>
+          <li><button type="button" class="category-btn" data-category="AI・予測" aria-pressed="false">AI・予測</button></li>
+          <li><button type="button" class="category-btn" data-category="ドローン" aria-pressed="false">ドローン</button></li>
+          <li><button type="button" class="category-btn" data-category="GIS・衛星" aria-pressed="false">GIS・衛星</button></li>
+          <li><button type="button" class="category-btn" data-category="ロボティクス" aria-pressed="false">ロボティクス</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <!-- ヒーローセクション（注目記事1件） -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-card" id="hero-card">
+          <div class="hero-accent" aria-hidden="true"></div>
+          <div class="hero-content" id="hero-content">
+            <p class="loading-note">注目記事を読み込んでいます...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 記事カードグリッド -->
+    <section class="articles-section" aria-labelledby="articles-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="articles-heading" class="section-title">最新・注目トピック</h2>
+            <p class="section-subtitle" id="results-status" aria-live="polite">記事を読み込んでいます...</p>
+          </div>
+          <button type="button" id="reset-filters" class="btn-ghost" hidden>絞り込みをリセット</button>
+        </div>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+        <div id="articles-grid" class="articles-grid"></div>
+      </div>
+    </section>
+
+    <!-- 下部導線：メディア概要 ＋ X投稿ハイライト -->
+    <section class="editorial-band" aria-label="メディア概要とX投稿ハイライト">
+      <div class="container editorial-grid">
+        <article class="about-panel">
+          <p class="panel-eyebrow">ABOUT THIS MEDIA</p>
+          <h2 class="panel-title">英語圏の一次情報を、日本の防災現場の視点で噛み砕く</h2>
+          <p class="panel-body">
+            国連機関・大学研究機関・海外自治体・テック企業から発信される防災テクノロジー（AI・ドローン・GIS・衛星・ロボティクス）の一次情報を日本語で整理します。
+          </p>
+          <p class="panel-body">
+            単なる翻訳ニュースにとどめず、過度な煽りや根拠のない予測を排しながら「日本の地形・法制度・自治体運用・個人の備えで本当に使えるか？」という実務目線の考察を添えてお届けします。
+          </p>
+          <dl class="policy-list">
+            <div class="policy-item">
+              <dt>一次ソース原則</dt>
+              <dd>実在確認済みの公的機関・研究機関資料のみを出典として明示</dd>
+            </div>
+            <div class="policy-item">
+              <dt>実務・現実視点</dt>
+              <dd>技術の強みだけでなく、導入コスト・誤検知・運用制約まで冷静に検証</dd>
+            </div>
+          </dl>
+        </article>
+
+        <aside class="sns-panel" aria-labelledby="sns-heading">
+          <div class="sns-header">
+            <div>
+              <p class="panel-eyebrow">X (TWITTER) HIGHLIGHTS</p>
+              <h2 id="sns-heading" class="panel-title">X投稿ハイライト（プレースホルダー）</h2>
+            </div>
+            <span class="sns-badge">140字要約枠</span>
+          </div>
+
+          <div class="sns-list">
+            <article class="sns-card">
+              <div class="sns-meta">
+                <span class="sns-label">投稿案イメージ 01</span>
+                <span class="sns-tag">AI・予測</span>
+              </div>
+              <p class="sns-text">
+                【911通報より先に山火事を見つけるAI監視網】米カリフォルニア州では1,300台超のカメラ映像をAIが一次選別し、最終判断を専門家が担う仕組みが稼働中。日本で活かす鍵は既存カメラへのAI後付けと誤検知対策にありそうです。出典：CAL FIRE / UC San Diego（記事リンク枠）
+              </p>
+              <p class="sns-note">※ 実際のX投稿案は次サイクルで文字数・出典検証後に差し替え予定</p>
+            </article>
+
+            <article class="sns-card">
+              <div class="sns-meta">
+                <span class="sns-label">投稿案イメージ 02</span>
+                <span class="sns-tag">GIS・衛星</span>
+              </div>
+              <p class="sns-text">
+                [サンプル投稿枠] 豪雨時でも雲の下を観測できるSAR衛星とGISの組み合わせなど、海外の防災テック一次情報を140字以内の要点＋出典付きで発信するスペースです。公開開始後に最新ポストと連携します。
+              </p>
+              <p class="sns-note">※ プレースホルダー（公開準備中）</p>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">Bosai Tech Journal（仮称・プロトタイプ）</p>
+        <p class="footer-meta">Disaster Tech × AI / ドローン / GIS・衛星 / ロボティクス</p>
+      </div>
+      <div class="footer-disclaimer">
+        <p class="disclaimer-title">免責事項（重要）</p>
+        <p class="disclaimer-text">
+          本サイトは海外の防災テクノロジーに関する一次情報の解説・調査を目的としたメディアであり、公的な防災・避難情報の代替ではありません。実際の災害時における避難行動や安全判断は、必ず気象庁およびお住まいの自治体が発表する公式情報を最優先にご確認ください。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 記事プレビュー用モーダル（XSS安全なtextContent描画） -->
+  <dialog id="article-modal" class="article-modal" aria-labelledby="modal-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <div id="modal-badges" class="card-badges"></div>
+        <button type="button" id="modal-close" class="modal-close" aria-label="モーダルを閉じる">×</button>
+      </div>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-date" class="modal-date"></p>
+      <p id="modal-summary" class="modal-summary"></p>
+
+      <div class="modal-section">
+        <h3 class="modal-subheading">この記事の要点</h3>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-source">
+          <span class="source-caption">一次ソース</span>
+          <span id="modal-source-name" class="source-name"></span>
+        </div>
+        <div id="modal-actions" class="modal-actions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

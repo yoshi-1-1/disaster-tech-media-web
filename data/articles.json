@@ -1,0 +1,107 @@
+[
+  {
+    "id": "article-001",
+    "slug": "article-001-alertcalifornia-ai-wildfire-detection",
+    "title": "911通報より先に山火事を見つけるAI監視網「ALERTCalifornia」の仕組みと、日本の防災現場での現実解",
+    "date": "2026-12-22",
+    "category": "AI・予測",
+    "tags": [
+      "防災テック",
+      "AI",
+      "山火事早期検知",
+      "カメラ監視",
+      "自治体防災"
+    ],
+    "summary": "米カリフォルニア州で1,300台超のカメラ映像をAIで監視し、半数以上の火災を911通報より先に検知した「ALERTCalifornia」の一次情報を解説。日本の急峻な地形・誤検知・自治体運用コストの壁を踏まえた現実的な活用策を考察します。",
+    "highlights": [
+      "CAL FIRE公表の実績では、1,300台以上のAI対応カメラが3,600件の火災を通知し、半数以上を911通報より先に検知。",
+      "AIだけで出動判断せず、膨大な映像から異常候補を絞り込み、最終確認を専門家が担う人間介在型（Human-in-the-loop）設計を採用。",
+      "日本へ応用するには、既存河川・道路カメラへのAI後付けや広域自治体連携が現実的な一歩となる。"
+    ],
+    "source_name": "CAL FIRE / UC San Diego (ALERTCalifornia)",
+    "source_url": "https://www.fire.ca.gov/our-impact/achievements/technological-innovation-and-workforce-expansion",
+    "include_jp_context": true,
+    "opinion_depth": 2,
+    "title_style": "descriptive",
+    "featured": true,
+    "is_sample": false
+  },
+  {
+    "id": "article-002-sample",
+    "slug": "sample-autonomous-drone-disaster-survey",
+    "title": "[サンプル] 孤立地域の被災状況を遠隔把握する自律飛行ドローンの海外実証と、国内運用の確認ポイント",
+    "date": "2026-12-20",
+    "category": "ドローン",
+    "tags": [
+      "サンプル",
+      "ドローン",
+      "被災地調査",
+      "遠隔運用"
+    ],
+    "summary": "[サンプルデータ] 道路寸断後の初期状況把握を目的とした自律飛行ドローン運用の構成要素を整理するダミー記事です。日本の航空法・目視外飛行ルールや悪天候時の運用制約を整理する枠として配置しています。",
+    "highlights": [
+      "[サンプル] 本カードはカテゴリ絞り込み・検索UIの動作確認用ダミーデータです。",
+      "[サンプル] 実際の公開時には、英語圏の公式実証レポート等の一次ソースを照合して本文を作成します。",
+      "[サンプル] 日本導入時の制度・バッテリー・通信制約を比較する構成を想定しています。"
+    ],
+    "source_name": "[サンプル] 海外防災機関レポート枠（要URL確認）",
+    "source_url": "",
+    "include_jp_context": true,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": true
+  },
+  {
+    "id": "article-003-sample",
+    "slug": "sample-satellite-sar-gis-flood-mapping",
+    "title": "[サンプル] 雲を透過するSAR衛星とGISを組み合わせた浸水範囲の早期マッピング技術",
+    "date": "2026-12-18",
+    "category": "GIS・衛星",
+    "tags": [
+      "サンプル",
+      "GIS",
+      "SAR衛星",
+      "浸水把握"
+    ],
+    "summary": "[サンプルデータ] 豪雨や夜間でも地表面を観測できる合成開口レーダー（SAR）衛星データと、GIS上のハザードマップを重ね合わせる海外の防災解析フローを紹介するためのダミー記事です。",
+    "highlights": [
+      "[サンプル] 本カードは「GIS・衛星」カテゴリおよび検索機能の動作確認用ダミーデータです。",
+      "[サンプル] 公開時には国連機関・宇宙機関等の一次ソースをもとに観測間隔や解像度の制約を整理します。",
+      "[サンプル] 速報・技術紹介型（日本対比なし・opinion_depth: 0）の表示例を兼ねています。"
+    ],
+    "source_name": "[サンプル] 国際防災・衛星機関公開資料枠（要URL確認）",
+    "source_url": "",
+    "include_jp_context": false,
+    "opinion_depth": 0,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": true
+  },
+  {
+    "id": "article-004-sample",
+    "slug": "sample-quadruped-robot-infrastructure-inspection",
+    "title": "[サンプル] 地震後の危険区域でインフラ点検を担う四足歩行ロボットの現場評価と課題",
+    "date": "2026-12-15",
+    "category": "ロボティクス",
+    "tags": [
+      "サンプル",
+      "ロボティクス",
+      "インフラ点検",
+      "遠隔操作"
+    ],
+    "summary": "[サンプルデータ] 倒壊リスクのある構造物や地下施設へ作業員の代わりに進入し、映像・ガス・熱情報を取得する災害対応ロボットの実務評価ポイントを整理するためのダミー記事です。",
+    "highlights": [
+      "[サンプル] 本カードは「ロボティクス」カテゴリの動作確認用ダミーデータです。",
+      "[サンプル] 公開時には研究機関・消防実証の一次情報に基づき、瓦礫走破性や通信遮断時の限界を整理します。",
+      "[サンプル] 日本の自治体・インフラ事業者での保守・訓練コストの観点も扱う予定です。"
+    ],
+    "source_name": "[サンプル] 海外研究機関・消防実証資料枠（要URL確認）",
+    "source_url": "",
+    "include_jp_context": true,
+    "opinion_depth": 2,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": true
+  }
+]
