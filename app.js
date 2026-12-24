@@ -86,6 +86,9 @@
     const metaRow = createEl("div", "hero-meta-row");
     metaRow.appendChild(createEl("span", "hero-eyebrow", "FEATURED"));
     metaRow.appendChild(createEl("span", "hero-category", article.category || "特集"));
+    if (article.source_type) {
+      metaRow.appendChild(createEl("span", "badge-source-type hero-source-type", article.source_type));
+    }
     if (article.date) {
       const timeEl = createEl("time", "hero-date", article.date);
       timeEl.setAttribute("datetime", article.date);
@@ -126,6 +129,16 @@
     const badges = createEl("div", "card-badges");
 
     badges.appendChild(createEl("span", "badge-category", article.category || "未分類"));
+    if (article.source_type) {
+      const typeClassMap = {
+        "実運用": "is-operational",
+        "査読採択": "is-peer-reviewed",
+        "プレプリント": "is-preprint",
+        "案内": "is-notice"
+      };
+      const modifier = typeClassMap[article.source_type] || "is-default";
+      badges.appendChild(createEl("span", `badge-source-type ${modifier}`, article.source_type));
+    }
     if (article.include_jp_context) {
       badges.appendChild(createEl("span", "badge-jp", "日本視点あり"));
     }
@@ -564,7 +577,7 @@
     } else {
       const noLink = document.createElement("span");
       noLink.className = "alert-linkbar-nolink";
-      noLink.textContent = "出典URLなし（テキスト速報）";
+      noLink.textContent = "https:// 非対応のためテキスト表示";
       action.appendChild(noLink);
     }
 
