@@ -1,31 +1,11 @@
 {
-  "updated_at": "2026-12-24T23:14:46.752467+00:00",
+  "updated_at": "2026-12-24T23:18:31.507661+00:00",
   "sources": [
     "気象庁（地震・火山）",
     "気象庁（気象警報・注意報等）"
   ],
   "count": 30,
   "alerts": [
-    {
-      "id": "jma-oper/xml/data/20261224231053_0_VPFJ51_017000.xml",
-      "type": "防災情報",
-      "severity": "green",
-      "title": "【防災情報】府県気象解説情報",
-      "summary": "【渡島・檜山地方気象解説情報（大雪・風雪）】渡島地方では２６日未明から朝にかけて大雪に、渡島西部では２５日夜遅くから２６日未明にかけて、檜山奥尻島では２５日夜…",
-      "occurred_at": "2026-12-24T23:10:52+00:00",
-      "url": "https://www.jma.go.jp/bosai/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20261224231053_0_VPFJ50_017000.xml",
-      "type": "気象警報",
-      "severity": "green",
-      "title": "【気象警報】府県気象情報",
-      "summary": "【渡島・檜山地方気象解説情報（大雪・風雪）】渡島地方では２６日未明から朝にかけて大雪に、渡島西部では２５日夜遅くから２６日未明にかけて、檜山奥尻島では２５日夜…",
-      "occurred_at": "2026-12-24T23:10:52+00:00",
-      "url": "https://www.jma.go.jp/bosai/",
-      "source": "気象庁"
-    },
     {
       "id": "jma-oper/xml/data/20261224230836_0_VXSE53_010000.xml",
       "type": "地震",
@@ -43,6 +23,56 @@
       "title": "【地震】震源・震度に関する情報",
       "summary": "【震源・震度情報】２５日０８時００分ころ、地震がありました。",
       "occurred_at": "2026-12-24T23:05:07+00:00",
+      "url": "https://www.jma.go.jp/bosai/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20261224230321_0_VXSE52_010000.xml",
+      "type": "地震",
+      "severity": "green",
+      "title": "【地震】震源に関する情報",
+      "summary": "【震源に関する情報】きょう２５日０８時００分ころ、地震がありました。",
+      "occurred_at": "2026-12-24T23:03:21+00:00",
+      "url": "https://www.jma.go.jp/bosai/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20261224230307_0_VXSE51_010000.xml",
+      "type": "地震",
+      "severity": "green",
+      "title": "【地震】震度速報",
+      "summary": "【震度速報】２５日０８時００分ころ、地震による強い揺れを感じました。震度３以上が観測された地域をお知らせします。",
+      "occurred_at": "2026-12-24T23:03:06+00:00",
+      "url": "https://www.jma.go.jp/bosai/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20261224230207_0_VXSE51_010000.xml",
+      "type": "地震",
+      "severity": "green",
+      "title": "【地震】震度速報",
+      "summary": "【震度速報】２５日０８時００分ころ、地震による強い揺れを感じました。震度３以上が観測された地域をお知らせします。",
+      "occurred_at": "2026-12-24T23:02:06+00:00",
+      "url": "https://www.jma.go.jp/bosai/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20261224231053_0_VPFJ51_017000.xml",
+      "type": "防災情報",
+      "severity": "green",
+      "title": "【防災情報】府県気象解説情報",
+      "summary": "【渡島・檜山地方気象解説情報（大雪・風雪）】渡島地方では２６日未明から朝にかけて大雪に、渡島西部では２５日夜遅くから２６日未明にかけて、檜山奥尻島では２５日夜…",
+      "occurred_at": "2026-12-24T23:10:52+00:00",
+      "url": "https://www.jma.go.jp/bosai/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20261224231053_0_VPFJ50_017000.xml",
+      "type": "気象警報",
+      "severity": "green",
+      "title": "【気象警報】府県気象情報",
+      "summary": "【渡島・檜山地方気象解説情報（大雪・風雪）】渡島地方では２６日未明から朝にかけて大雪に、渡島西部では２５日夜遅くから２６日未明にかけて、檜山奥尻島では２５日夜…",
+      "occurred_at": "2026-12-24T23:10:52+00:00",
       "url": "https://www.jma.go.jp/bosai/",
       "source": "気象庁"
     },
@@ -113,36 +143,6 @@
       "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
       "summary": "【長崎県暴風（雪）警報・注意報】長崎県では、強風に注意してください。",
       "occurred_at": "2026-12-24T23:04:32+00:00",
-      "url": "https://www.jma.go.jp/bosai/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20261224230321_0_VXSE52_010000.xml",
-      "type": "地震",
-      "severity": "green",
-      "title": "【地震】震源に関する情報",
-      "summary": "【震源に関する情報】きょう２５日０８時００分ころ、地震がありました。",
-      "occurred_at": "2026-12-24T23:03:21+00:00",
-      "url": "https://www.jma.go.jp/bosai/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20261224230307_0_VXSE51_010000.xml",
-      "type": "地震",
-      "severity": "green",
-      "title": "【地震】震度速報",
-      "summary": "【震度速報】２５日０８時００分ころ、地震による強い揺れを感じました。震度３以上が観測された地域をお知らせします。",
-      "occurred_at": "2026-12-24T23:03:06+00:00",
-      "url": "https://www.jma.go.jp/bosai/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20261224230207_0_VXSE51_010000.xml",
-      "type": "地震",
-      "severity": "green",
-      "title": "【地震】震度速報",
-      "summary": "【震度速報】２５日０８時００分ころ、地震による強い揺れを感じました。震度３以上が観測された地域をお知らせします。",
-      "occurred_at": "2026-12-24T23:02:06+00:00",
       "url": "https://www.jma.go.jp/bosai/",
       "source": "気象庁"
     },

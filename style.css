@@ -1757,3 +1757,27 @@ a.alert-item:focus-visible {
     padding: 1.1rem;
   }
 }
+
+/* 直近1時間以内の地震 識別バッジ（ダークテーマ調和） */
+.alert-recent-badge {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 118, 118, 0.55);
+  background: rgba(255, 77, 79, 0.16);
+  color: #ffb3b3;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.alert-recent-badge.is-ticker {
+  margin-right: 0.4rem;
+  font-size: 0.66rem;
+  padding: 0.06rem 0.4rem;
+  vertical-align: middle;
+}

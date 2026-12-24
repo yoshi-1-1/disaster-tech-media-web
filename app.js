@@ -698,6 +698,41 @@
     alertModalBound = true;
   }
 
+  const RECENT_EARTHQUAKE_WINDOW_MS = 60 * 60 * 1000;
+  const FUTURE_CLOCK_SKEW_MS = 60 * 1000;
+
+  function isRecentEarthquake(alert, nowMs = Date.now()) {
+    if (!alert || alert.type !== "地震") {
+      return false;
+    }
+    const ts = Date.parse(alert.occurred_at || "");
+    if (Number.isNaN(ts)) {
+      return false;
+    }
+    const ageMs = nowMs - ts;
+    return ageMs >= -FUTURE_CLOCK_SKEW_MS && ageMs <= RECENT_EARTHQUAKE_WINDOW_MS;
+  }
+
+  function sortAlertsByPriority(alerts, nowMs = Date.now()) {
+    const sevRank = { red: 0, high: 0, critical: 0, orange: 1, moderate: 1, green: 2, info: 2, low: 2 };
+    return [...alerts].sort((a, b) => {
+      const pDiff = Number(isRecentEarthquake(b, nowMs)) - Number(isRecentEarthquake(a, nowMs));
+      if (pDiff !== 0) {
+        return pDiff;
+      }
+      const ta = Date.parse(a && a.occurred_at ? a.occurred_at : "");
+      const tb = Date.parse(b && b.occurred_at ? b.occurred_at : "");
+      const safeTa = Number.isNaN(ta) ? -Infinity : ta;
+      const safeTb = Number.isNaN(tb) ? -Infinity : tb;
+      if (safeTb !== safeTa) {
+        return safeTb - safeTa;
+      }
+      const sa = sevRank[String(a && a.severity ? a.severity : "").toLowerCase()] ?? 9;
+      const sb = sevRank[String(b && b.severity ? b.severity : "").toLowerCase()] ?? 9;
+      return sa - sb;
+    });
+  }
+
   function openAlertModal(alert) {
     const modal = document.getElementById("alert-modal");
     const badges = document.getElementById("alert-modal-badges");
@@ -717,6 +752,13 @@
     typeBadge.className = `alert-modal-badge ${sevClass}`;
     typeBadge.textContent = String(alert.type || "防災情報");
     badges.appendChild(typeBadge);
+
+    if (isRecentEarthquake(alert)) {
+      const recentBadge = document.createElement("span");
+      recentBadge.className = "alert-recent-badge";
+      recentBadge.textContent = "直近1時間";
+      badges.appendChild(recentBadge);
+    }
 
     const srcBadge = document.createElement("span");
     srcBadge.className = "alert-modal-badge";
@@ -771,6 +813,13 @@
 
     const main = document.createElement("div");
     main.className = "alert-linkbar-main";
+
+    if (isRecentEarthquake(alert)) {
+      const recentBadge = document.createElement("span");
+      recentBadge.className = "alert-recent-badge";
+      recentBadge.textContent = "直近1時間";
+      main.appendChild(recentBadge);
+    }
 
     const badge = document.createElement("span");
     badge.className = "alert-linkbar-badge";
@@ -829,7 +878,7 @@
     renderAlertLinkbar(null);
   }
 
-  function buildAlertGroup(alerts, isClone) {
+  function buildAlertGroup(alerts, isClone, nowMs = Date.now()) {
     const group = document.createElement("div");
     group.className = isClone ? "alert-ticker-group is-clone" : "alert-ticker-group";
     if (isClone) {
@@ -843,6 +892,13 @@
       if (!isClone) {
         node.tabIndex = 0;
         node.setAttribute("role", "button");
+      }
+
+      if (isRecentEarthquake(alert, nowMs)) {
+        const recentSpan = document.createElement("span");
+        recentSpan.className = "alert-recent-badge is-ticker";
+        recentSpan.textContent = "直近1時間";
+        node.appendChild(recentSpan);
       }
 
       const typeLabel = String(alert.type || "防災情報");
@@ -918,15 +974,18 @@
         throw new Error(`HTTP ${response.status}`);
       }
       const data = await response.json();
-      const list = Array.isArray(data && data.alerts) ? data.alerts : [];
-      if (list.length === 0) {
+      const rawList = Array.isArray(data && data.alerts) ? data.alerts : [];
+      if (rawList.length === 0) {
         renderAlertEmpty("現在、表示対象の速報はありません");
         return;
       }
 
+      const nowMs = Date.now();
+      const list = sortAlertsByPriority(rawList, nowMs);
+
       clearNode(track);
-      track.appendChild(buildAlertGroup(list, false));
-      track.appendChild(buildAlertGroup(list, true));
+      track.appendChild(buildAlertGroup(list, false, nowMs));
+      track.appendChild(buildAlertGroup(list, true, nowMs));
       renderAlertLinkbar(list[0]);
       // 件数に応じて穏やかなスクロール速度に調整
       const durationSec = Math.max(45, Math.min(280, list.length * 9));
