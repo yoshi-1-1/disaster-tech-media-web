@@ -9,9 +9,58 @@
   // { label: "X", url: "https://x.com/<media_account>", description: "更新通知" }
   const SITE_LINKS = [];
 
+  /**
+   * 記事種別（論文／ニュース／コラム）の表示メタ定義（後方互換のため source_type 原値を保持）
+   */
+  const SOURCE_TYPE_META = {
+    "プレプリント": {
+      label: "論文・未査読",
+      group: "paper",
+      modifier: "is-preprint",
+      note: "※未査読プレプリント：実運用前の研究・検証段階です"
+    },
+    "査読採択": {
+      label: "論文・査読済",
+      group: "paper",
+      modifier: "is-peer-reviewed",
+      note: "※査読採択論文：研究結果であり、現場導入には追加検証が必要です"
+    },
+    "実運用": {
+      label: "ニュース・実運用",
+      group: "news",
+      modifier: "is-operational",
+      note: ""
+    },
+    "案内": {
+      label: "ニュース・案内",
+      group: "news",
+      modifier: "is-notice",
+      note: ""
+    },
+    "コラム": {
+      label: "解説・コラム",
+      group: "column",
+      modifier: "is-column",
+      note: ""
+    }
+  };
+
+  function getSourceTypeMeta(rawType) {
+    if (!rawType) {
+      return null;
+    }
+    return SOURCE_TYPE_META[rawType] || {
+      label: String(rawType),
+      group: "other",
+      modifier: "is-default",
+      note: ""
+    };
+  }
+
   const state = {
     articles: [],
     activeCategory: "すべて",
+    activeType: "all",
     searchQuery: ""
   };
 
@@ -21,6 +70,7 @@
     resultsStatus: document.getElementById("results-status"),
     errorBanner: document.getElementById("error-banner"),
     categoryList: document.getElementById("category-list"),
+    typeFilterList: document.getElementById("type-filter-list"),
     searchForm: document.getElementById("search-form"),
     searchInput: document.getElementById("search-input"),
     searchClear: document.getElementById("search-clear"),
@@ -83,12 +133,16 @@
       return;
     }
 
+    const typeMeta = getSourceTypeMeta(article.source_type);
+
     const metaRow = createEl("div", "hero-meta-row");
     metaRow.appendChild(createEl("span", "hero-eyebrow", "FEATURED"));
-    metaRow.appendChild(createEl("span", "hero-category", article.category || "特集"));
-    if (article.source_type) {
-      metaRow.appendChild(createEl("span", "badge-source-type hero-source-type", article.source_type));
+    if (typeMeta) {
+      metaRow.appendChild(
+        createEl("span", `badge-source-type hero-source-type ${typeMeta.modifier}`, typeMeta.label)
+      );
     }
+    metaRow.appendChild(createEl("span", "hero-category", article.category || "特集"));
     if (article.date) {
       const timeEl = createEl("time", "hero-date", article.date);
       timeEl.setAttribute("datetime", article.date);
@@ -118,7 +172,11 @@
       actions.appendChild(extLink);
     }
 
-    els.heroContent.append(metaRow, titleEl, summaryEl, sourceEl, actions);
+    els.heroContent.append(metaRow, titleEl, summaryEl);
+    if (typeMeta && typeMeta.group === "paper" && typeMeta.note) {
+      els.heroContent.appendChild(createEl("p", "hero-paper-note", typeMeta.note));
+    }
+    els.heroContent.append(sourceEl, actions);
   }
 
   function createArticleCard(article) {
@@ -128,17 +186,11 @@
     const metaRow = createEl("div", "card-meta-row");
     const badges = createEl("div", "card-badges");
 
-    badges.appendChild(createEl("span", "badge-category", article.category || "未分類"));
-    if (article.source_type) {
-      const typeClassMap = {
-        "実運用": "is-operational",
-        "査読採択": "is-peer-reviewed",
-        "プレプリント": "is-preprint",
-        "案内": "is-notice"
-      };
-      const modifier = typeClassMap[article.source_type] || "is-default";
-      badges.appendChild(createEl("span", `badge-source-type ${modifier}`, article.source_type));
+    const typeMeta = getSourceTypeMeta(article.source_type);
+    if (typeMeta) {
+      badges.appendChild(createEl("span", `badge-source-type ${typeMeta.modifier}`, typeMeta.label));
     }
+    badges.appendChild(createEl("span", "badge-category", article.category || "未分類"));
     if (article.include_jp_context) {
       badges.appendChild(createEl("span", "badge-jp", "日本視点あり"));
     }
@@ -184,13 +236,22 @@
       if (!categoryMatch) {
         return false;
       }
+      if (state.activeType !== "all") {
+        const typeMeta = getSourceTypeMeta(article.source_type);
+        if (!typeMeta || typeMeta.group !== state.activeType) {
+          return false;
+        }
+      }
       if (!query) {
         return true;
       }
+      const typeMeta = getSourceTypeMeta(article.source_type);
       const searchable = [
         article.title,
         article.summary,
         article.category,
+        typeMeta ? typeMeta.label : "",
+        article.source_type,
         article.source_name,
         ...(Array.isArray(article.tags) ? article.tags : [])
       ]
@@ -206,13 +267,20 @@
     const filtered = getFilteredArticles();
     clearNode(els.articlesGrid);
 
-    const isFiltered = state.activeCategory !== "すべて" || state.searchQuery.trim() !== "";
+    const isFiltered =
+      state.activeCategory !== "すべて" ||
+      state.activeType !== "all" ||
+      state.searchQuery.trim() !== "";
     els.resetFilters.hidden = !isFiltered;
 
     if (isFiltered) {
       const parts = [];
       if (state.activeCategory !== "すべて") {
         parts.push(`カテゴリ「${state.activeCategory}」`);
+      }
+      if (state.activeType !== "all") {
+        const typeLabelMap = { paper: "論文のみ", news: "ニュースのみ", column: "解説・コラム" };
+        parts.push(typeLabelMap[state.activeType] || state.activeType);
       }
       if (state.searchQuery.trim() !== "") {
         parts.push(`検索「${state.searchQuery.trim()}」`);
@@ -240,6 +308,10 @@
 
   function openArticleModal(article) {
     clearNode(els.modalBadges);
+    const typeMeta = getSourceTypeMeta(article.source_type);
+    if (typeMeta) {
+      els.modalBadges.appendChild(createEl("span", `badge-source-type ${typeMeta.modifier}`, typeMeta.label));
+    }
     els.modalBadges.appendChild(createEl("span", "badge-category", article.category || "未分類"));
     if (article.include_jp_context) {
       els.modalBadges.appendChild(createEl("span", "badge-jp", "日本視点あり"));
@@ -254,6 +326,15 @@
     els.modalTitle.textContent = article.title || "";
     els.modalDate.textContent = article.date ? `公開日：${article.date}` : "";
     els.modalSummary.textContent = article.summary || "";
+
+    const existingPaperNote = els.modal.querySelector(".modal-paper-note");
+    if (existingPaperNote) {
+      existingPaperNote.remove();
+    }
+    if (typeMeta && typeMeta.group === "paper" && typeMeta.note) {
+      const noteEl = createEl("p", "modal-paper-note", typeMeta.note);
+      els.modalSummary.insertAdjacentElement("afterend", noteEl);
+    }
 
     clearNode(els.modalHighlights);
     const highlights = Array.isArray(article.highlights) && article.highlights.length > 0
@@ -291,6 +372,18 @@
     });
   }
 
+  function updateTypeButtons() {
+    if (!els.typeFilterList) {
+      return;
+    }
+    const buttons = els.typeFilterList.querySelectorAll(".type-filter-btn");
+    buttons.forEach((btn) => {
+      const active = btn.dataset.type === state.activeType;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   function bindEvents() {
     els.categoryList.addEventListener("click", (event) => {
       const btn = event.target.closest(".category-btn");
@@ -301,6 +394,18 @@
       updateCategoryButtons();
       renderArticles();
     });
+
+    if (els.typeFilterList) {
+      els.typeFilterList.addEventListener("click", (event) => {
+        const btn = event.target.closest(".type-filter-btn");
+        if (!btn) {
+          return;
+        }
+        state.activeType = btn.dataset.type || "all";
+        updateTypeButtons();
+        renderArticles();
+      });
+    }
 
     els.searchForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -322,10 +427,12 @@
 
     els.resetFilters.addEventListener("click", () => {
       state.activeCategory = "すべて";
+      state.activeType = "all";
       state.searchQuery = "";
       els.searchInput.value = "";
       els.searchClear.hidden = true;
       updateCategoryButtons();
+      updateTypeButtons();
       renderArticles();
     });
 

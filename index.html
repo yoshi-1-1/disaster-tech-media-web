@@ -71,6 +71,7 @@
     </div>
   </section>
   <div class="alert-linkbar" id="alert-linkbar" aria-live="polite" hidden></div>
+  <p class="alert-ticker-note">最大1時間更新・参考表示（最新情報は <a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener noreferrer">気象庁公式サイト</a> で確認）</p>
 
   <main id="main-content" class="site-main">
     <!-- ヒーローセクション（注目記事1件） -->
@@ -93,7 +94,14 @@
             <h2 id="articles-heading" class="section-title">最新・注目トピック</h2>
             <p class="section-subtitle" id="results-status" aria-live="polite">記事を読み込んでいます...</p>
           </div>
-          <button type="button" id="reset-filters" class="btn-ghost" hidden>絞り込みをリセット</button>
+          <div class="section-controls">
+            <div class="type-filter-list" id="type-filter-list" role="group" aria-label="種別で絞り込み">
+              <button type="button" class="type-filter-btn is-active" data-type="all" aria-pressed="true">すべて</button>
+              <button type="button" class="type-filter-btn" data-type="paper" aria-pressed="false">論文のみ</button>
+              <button type="button" class="type-filter-btn" data-type="news" aria-pressed="false">ニュースのみ</button>
+            </div>
+            <button type="button" id="reset-filters" class="btn-ghost" hidden>絞り込みをリセット</button>
+          </div>
         </div>
 
         <div id="error-banner" class="error-banner" role="alert" hidden></div>
@@ -121,6 +129,10 @@
             <div class="policy-item">
               <dt>実務・現実視点</dt>
               <dd>技術の強みだけでなく、導入コスト・誤検知・運用制約まで冷静に検証</dd>
+            </div>
+            <div class="policy-item">
+              <dt>記事種別バッジの読み方</dt>
+              <dd>論文・未査読＝査読前プレプリント（研究段階）／論文・査読済＝学術誌採択済み研究／ニュース・実運用＝稼働中の仕組みや事例／ニュース・案内＝募集・イベント等の告知</dd>
             </div>
           </dl>
         </article>
