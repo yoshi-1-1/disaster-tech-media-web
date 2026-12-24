@@ -1398,3 +1398,209 @@ a.alert-item:focus-visible {
   border-color: rgba(255, 255, 255, 0.28);
   color: #f8fafc;
 }
+
+/* ==========================================================================
+   Enhanced Alert Link Bar & Alert Detail Modal (Dark Theme)
+   ========================================================================== */
+.alert-linkbar {
+  cursor: pointer;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.9rem;
+  transition: background-color 140ms ease;
+}
+
+.alert-linkbar:hover {
+  background: #141b24;
+}
+
+.alert-linkbar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.alert-linkbar-summary {
+  color: #94a3b8;
+  font-size: 0.73rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alert-linkbar-time {
+  flex: 0 0 auto;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.alert-linkbar-detail-btn {
+  padding: 0.24rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #3b4b61;
+  background: #19222e;
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.alert-linkbar-detail-btn:hover,
+.alert-linkbar-detail-btn:focus-visible {
+  border-color: #60a5fa;
+  background: #1e2d40;
+  outline: none;
+}
+
+.alert-modal {
+  padding: 0;
+  border: 1px solid #2e3b4e;
+  border-radius: 14px;
+  background: #0f141b;
+  color: #e2e8f0;
+  width: min(620px, calc(100vw - 2rem));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.alert-modal::backdrop {
+  background: rgba(5, 8, 12, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.alert-modal-surface {
+  padding: 1.35rem 1.4rem;
+}
+
+.alert-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.alert-modal-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.alert-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid #354152;
+  background: #19222e;
+  color: #cbd5e1;
+}
+
+.alert-modal-badge.is-high {
+  border-color: rgba(255, 77, 79, 0.55);
+  color: #ff7875;
+}
+
+.alert-modal-badge.is-moderate {
+  border-color: rgba(255, 170, 0, 0.55);
+  color: #ffc53d;
+}
+
+.alert-modal-badge.is-info {
+  border-color: rgba(124, 252, 0, 0.45);
+  color: #a7f375;
+}
+
+.alert-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #354152;
+  background: #161e29;
+  color: #cbd5e1;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.alert-modal-close:hover,
+.alert-modal-close:focus-visible {
+  border-color: #60a5fa;
+  color: #ffffff;
+  outline: none;
+}
+
+.alert-modal-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.alert-modal-time {
+  margin: 0 0 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.alert-modal-summary {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid #26303e;
+  background: #0b0f14;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.alert-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #26303e;
+}
+
+.alert-modal-source {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.alert-modal-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 0.95rem;
+  border-radius: 8px;
+  background: #0066ff;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.alert-modal-portal-btn:hover,
+.alert-modal-portal-btn:focus-visible {
+  background: #0052cc;
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .alert-linkbar-summary {
+    white-space: normal;
+  }
+
+  .alert-modal-surface {
+    padding: 1.1rem;
+  }
+}

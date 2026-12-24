@@ -510,7 +510,17 @@
     }
     try {
       const parsed = new URL(trimmed);
-      return parsed.protocol === "https:" ? parsed.href : null;
+      if (parsed.protocol !== "https:") {
+        return null;
+      }
+      const host = parsed.hostname.toLowerCase();
+      if (host === "xml.kishou.go.jp" || host.endsWith(".xml.kishou.go.jp")) {
+        return null;
+      }
+      if (parsed.pathname.toLowerCase().endsWith(".xml")) {
+        return null;
+      }
+      return parsed.href;
     } catch {
       return null;
     }
@@ -537,6 +547,106 @@
     return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  function formatAlertTimeJst(isoStr) {
+    const ts = Date.parse(isoStr || "");
+    if (Number.isNaN(ts)) {
+      return "時刻不明";
+    }
+    const jst = new Date(ts + 9 * 60 * 60 * 1000);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${jst.getUTCFullYear()}-${pad(jst.getUTCMonth() + 1)}-${pad(jst.getUTCDate())} ${pad(jst.getUTCHours())}:${pad(jst.getUTCMinutes())} JST`;
+  }
+
+  let alertModalBound = false;
+
+  function closeAlertModal() {
+    const modal = document.getElementById("alert-modal");
+    if (modal && modal.open) {
+      modal.close();
+    }
+  }
+
+  function bindAlertModalEvents() {
+    if (alertModalBound) {
+      return;
+    }
+    const modal = document.getElementById("alert-modal");
+    const closeBtn = document.getElementById("alert-modal-close");
+    if (!modal) {
+      return;
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeAlertModal);
+    }
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeAlertModal();
+      }
+    });
+    modal.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeAlertModal();
+      }
+    });
+    alertModalBound = true;
+  }
+
+  function openAlertModal(alert) {
+    const modal = document.getElementById("alert-modal");
+    const badges = document.getElementById("alert-modal-badges");
+    const titleEl = document.getElementById("alert-modal-title");
+    const timeEl = document.getElementById("alert-modal-time");
+    const summaryEl = document.getElementById("alert-modal-summary");
+    const sourceEl = document.getElementById("alert-modal-source");
+    const actionsEl = document.getElementById("alert-modal-actions");
+    if (!modal || !badges || !titleEl || !timeEl || !summaryEl || !sourceEl || !actionsEl || !alert) {
+      return;
+    }
+
+    bindAlertModalEvents();
+    clearNode(badges);
+    const sevClass = mapAlertSeverityClass(alert.severity);
+    const typeBadge = document.createElement("span");
+    typeBadge.className = `alert-modal-badge ${sevClass}`;
+    typeBadge.textContent = String(alert.type || "防災情報");
+    badges.appendChild(typeBadge);
+
+    const srcBadge = document.createElement("span");
+    srcBadge.className = "alert-modal-badge";
+    srcBadge.textContent = String(alert.source || "気象庁");
+    badges.appendChild(srcBadge);
+
+    titleEl.textContent = String(alert.title || "");
+    timeEl.textContent = `発表時刻：${formatAlertTimeJst(alert.occurred_at)}`;
+    summaryEl.textContent = typeof alert.summary === "string" && alert.summary.trim()
+      ? alert.summary.trim()
+      : "要約情報はありません。公式ポータルで最新情報をご確認ください。";
+    sourceEl.textContent = `発表元：${String(alert.source || "気象庁")}（公式防災情報）`;
+
+    clearNode(actionsEl);
+    const safeUrl = getSafeHttpsUrl(alert.url);
+    if (safeUrl) {
+      const portalLink = document.createElement("a");
+      portalLink.className = "alert-modal-portal-btn";
+      portalLink.href = safeUrl;
+      portalLink.target = "_blank";
+      portalLink.rel = "noopener noreferrer";
+      portalLink.textContent = "気象庁 防災情報トップを開く ↗";
+      actionsEl.appendChild(portalLink);
+    } else {
+      const noLink = document.createElement("span");
+      noLink.className = "alert-linkbar-nolink";
+      noLink.textContent = "https:// 非対応のためリンクなし";
+      actionsEl.appendChild(noLink);
+    }
+
+    if (typeof modal.showModal === "function") {
+      modal.showModal();
+    } else {
+      modal.setAttribute("open", "");
+    }
+  }
+
   function renderAlertLinkbar(alert) {
     const bar = document.getElementById("alert-linkbar");
     if (!bar) {
@@ -545,43 +655,57 @@
     clearNode(bar);
     if (!alert) {
       bar.hidden = true;
+      bar.onclick = null;
       return;
     }
+
+    const info = document.createElement("div");
+    info.className = "alert-linkbar-info";
 
     const main = document.createElement("div");
     main.className = "alert-linkbar-main";
 
     const badge = document.createElement("span");
     badge.className = "alert-linkbar-badge";
-    const sourceText = String(alert.source || "ALERT").trim();
-    badge.textContent = `[${sourceText}]`;
+    const typeText = String(alert.type || "防災情報").trim();
+    badge.textContent = `[${typeText}]`;
+
+    const time = document.createElement("span");
+    time.className = "alert-linkbar-time";
+    time.textContent = formatAlertTimeJst(alert.occurred_at);
 
     const title = document.createElement("span");
     title.className = "alert-linkbar-title";
     title.textContent = String(alert.title || "");
 
     main.appendChild(badge);
+    main.appendChild(time);
     main.appendChild(title);
+    info.appendChild(main);
+
+    const summaryText = typeof alert.summary === "string" ? alert.summary.trim() : "";
+    if (summaryText) {
+      const summary = document.createElement("span");
+      summary.className = "alert-linkbar-summary";
+      summary.textContent = summaryText;
+      info.appendChild(summary);
+    }
 
     const action = document.createElement("div");
     action.className = "alert-linkbar-action";
-    const safeUrl = getSafeHttpsUrl(alert.url);
-    if (safeUrl) {
-      const link = document.createElement("a");
-      link.className = "alert-linkbar-link";
-      link.href = safeUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "公式情報を開く ↗";
-      action.appendChild(link);
-    } else {
-      const noLink = document.createElement("span");
-      noLink.className = "alert-linkbar-nolink";
-      noLink.textContent = "https:// 非対応のためテキスト表示";
-      action.appendChild(noLink);
-    }
 
-    bar.appendChild(main);
+    const detailBtn = document.createElement("button");
+    detailBtn.type = "button";
+    detailBtn.className = "alert-linkbar-detail-btn";
+    detailBtn.textContent = "詳細を見る";
+    detailBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      openAlertModal(alert);
+    });
+    action.appendChild(detailBtn);
+
+    bar.onclick = () => openAlertModal(alert);
+    bar.appendChild(info);
     bar.appendChild(action);
     bar.hidden = false;
   }
@@ -606,28 +730,16 @@
     }
 
     alerts.forEach((alert, idx) => {
-      const safeUrl = getSafeHttpsUrl(alert.url);
       const sevClass = mapAlertSeverityClass(alert.severity);
-      const node = safeUrl
-        ? document.createElement("a")
-        : document.createElement("span");
-      node.className = safeUrl
-        ? `alert-item ${sevClass}`
-        : `alert-item ${sevClass} is-selectable`;
-      if (safeUrl) {
-        node.href = safeUrl;
-        node.target = "_blank";
-        node.rel = "noopener noreferrer";
-        if (isClone) {
-          node.tabIndex = -1;
-        }
-      } else if (!isClone) {
+      const node = document.createElement("span");
+      node.className = `alert-item ${sevClass} is-selectable`;
+      if (!isClone) {
         node.tabIndex = 0;
         node.setAttribute("role", "button");
       }
 
-      const typeLabel = String(alert.type || "alert").toUpperCase();
-      const sourceLabel = String(alert.source || "").trim();
+      const typeLabel = String(alert.type || "防災情報");
+      const sourceLabel = String(alert.source || "気象庁").trim();
       const timeLabel = formatAlertTimeShort(alert.occurred_at);
       const prefixParts = [sourceLabel, typeLabel].filter(Boolean).join(" / ");
       const tagText = timeLabel ? `[${prefixParts} ${timeLabel}]` : `[${prefixParts}]`;
@@ -660,12 +772,16 @@
       const activate = () => renderAlertLinkbar(alert);
       node.addEventListener("mouseenter", activate);
       node.addEventListener("focus", activate);
-      if (!safeUrl && !isClone) {
-        node.addEventListener("click", activate);
+      node.addEventListener("click", () => {
+        activate();
+        openAlertModal(alert);
+      });
+      if (!isClone) {
         node.addEventListener("keydown", (ev) => {
           if (ev.key === "Enter" || ev.key === " ") {
             ev.preventDefault();
             activate();
+            openAlertModal(alert);
           }
         });
       }

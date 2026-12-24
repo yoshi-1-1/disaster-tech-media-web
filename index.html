@@ -183,6 +183,23 @@
     </div>
   </dialog>
 
+  <!-- 気象庁速報 詳細モーダル（XSS安全なtextContent描画） -->
+  <dialog id="alert-modal" class="alert-modal" role="dialog" aria-modal="true" aria-labelledby="alert-modal-title">
+    <div class="alert-modal-surface">
+      <div class="alert-modal-header">
+        <div id="alert-modal-badges" class="alert-modal-badges"></div>
+        <button type="button" id="alert-modal-close" class="alert-modal-close" aria-label="速報詳細を閉じる">×</button>
+      </div>
+      <h2 id="alert-modal-title" class="alert-modal-title"></h2>
+      <p id="alert-modal-time" class="alert-modal-time"></p>
+      <p id="alert-modal-summary" class="alert-modal-summary"></p>
+      <div class="alert-modal-footer">
+        <span id="alert-modal-source" class="alert-modal-source"></span>
+        <div id="alert-modal-actions" class="alert-modal-actions"></div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="./app.js" defer></script>
 </body>
 </html>
