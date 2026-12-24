@@ -1781,3 +1781,23 @@ a.alert-item:focus-visible {
   padding: 0.06rem 0.4rem;
   vertical-align: middle;
 }
+
+/* 地震詳細メタ（震源地・最大震度・規模） */
+.alert-modal-eq-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 0.9rem;
+}
+
+.alert-modal-eq-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: 8px;
+  border: 1px solid #354152;
+  background: #161e29;
+  color: #f8fafc;
+  font-size: 0.84rem;
+  font-weight: 700;
+}

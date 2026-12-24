@@ -733,6 +733,43 @@
     });
   }
 
+  function getAlertPortalButtonLabel(alertType) {
+    switch (String(alertType || "")) {
+      case "地震":
+        return "気象庁「地震情報」で見る ↗";
+      case "津波":
+        return "気象庁「津波情報」で見る ↗";
+      case "火山":
+        return "気象庁「火山・噴火情報」で見る ↗";
+      case "気象警報":
+        return "気象庁「警報・注意報」で見る ↗";
+      default:
+        return "気象庁「防災情報」で見る ↗";
+    }
+  }
+
+  function getEarthquakeDisplayInfo(alert) {
+    if (!alert || alert.type !== "地震") {
+      return null;
+    }
+    const epicenter = typeof alert.epicenter === "string" && alert.epicenter.trim()
+      ? alert.epicenter.trim()
+      : "調査中";
+    const maxIntensity = typeof alert.max_intensity === "string" && alert.max_intensity.trim()
+      ? alert.max_intensity.trim()
+      : "調査中";
+    const magnitude = typeof alert.magnitude === "string" && alert.magnitude.trim()
+      ? alert.magnitude.trim()
+      : "";
+    const magSuffix = magnitude ? `（M${magnitude}）` : "";
+    return {
+      epicenter,
+      maxIntensity,
+      magnitude,
+      text: `震源地：${epicenter} / 最大震度：${maxIntensity}${magSuffix}`
+    };
+  }
+
   function openAlertModal(alert) {
     const modal = document.getElementById("alert-modal");
     const badges = document.getElementById("alert-modal-badges");
@@ -765,11 +802,46 @@
     srcBadge.textContent = String(alert.source || "気象庁");
     badges.appendChild(srcBadge);
 
-    titleEl.textContent = String(alert.title || "");
+    const eqInfo = getEarthquakeDisplayInfo(alert);
+    titleEl.textContent = eqInfo && (!String(alert.title || "").includes("震源地：") || !String(alert.title || "").includes("最大震度："))
+      ? `【地震】${eqInfo.text}`
+      : String(alert.title || "");
     timeEl.textContent = `発表時刻：${formatAlertTimeJst(alert.occurred_at)}`;
-    summaryEl.textContent = typeof alert.summary === "string" && alert.summary.trim()
+
+    const existingEqMeta = modal.querySelector(".alert-modal-eq-meta");
+    if (existingEqMeta) {
+      existingEqMeta.remove();
+    }
+    if (eqInfo) {
+      const eqBox = document.createElement("div");
+      eqBox.className = "alert-modal-eq-meta";
+      const epItem = document.createElement("span");
+      epItem.className = "alert-modal-eq-item";
+      epItem.textContent = `震源地：${eqInfo.epicenter}`;
+      const intItem = document.createElement("span");
+      intItem.className = "alert-modal-eq-item";
+      intItem.textContent = `最大震度：${eqInfo.maxIntensity}`;
+      eqBox.appendChild(epItem);
+      eqBox.appendChild(intItem);
+      if (eqInfo.magnitude) {
+        const magItem = document.createElement("span");
+        magItem.className = "alert-modal-eq-item";
+        magItem.textContent = `規模：M${eqInfo.magnitude}`;
+        eqBox.appendChild(magItem);
+      }
+      timeEl.insertAdjacentElement("afterend", eqBox);
+    }
+
+    const rawSummary = typeof alert.summary === "string" && alert.summary.trim()
       ? alert.summary.trim()
-      : "要約情報はありません。公式ポータルで最新情報をご確認ください。";
+      : "";
+    if (eqInfo) {
+      summaryEl.textContent = rawSummary && rawSummary.includes("震源地：") && rawSummary.includes("最大震度：")
+        ? rawSummary
+        : eqInfo.text;
+    } else {
+      summaryEl.textContent = rawSummary || "要約情報はありません。公式ポータルで最新情報をご確認ください。";
+    }
     sourceEl.textContent = `発表元：${String(alert.source || "気象庁")}（公式防災情報）`;
 
     clearNode(actionsEl);
@@ -780,7 +852,7 @@
       portalLink.href = safeUrl;
       portalLink.target = "_blank";
       portalLink.rel = "noopener noreferrer";
-      portalLink.textContent = "気象庁 防災情報トップを開く ↗";
+      portalLink.textContent = getAlertPortalButtonLabel(alert.type);
       actionsEl.appendChild(portalLink);
     } else {
       const noLink = document.createElement("span");
@@ -830,16 +902,22 @@
     time.className = "alert-linkbar-time";
     time.textContent = formatAlertTimeJst(alert.occurred_at);
 
+    const eqInfo = getEarthquakeDisplayInfo(alert);
     const title = document.createElement("span");
     title.className = "alert-linkbar-title";
-    title.textContent = String(alert.title || "");
+    title.textContent = eqInfo && (!String(alert.title || "").includes("震源地：") || !String(alert.title || "").includes("最大震度："))
+      ? `【地震】${eqInfo.text}`
+      : String(alert.title || "");
 
     main.appendChild(badge);
     main.appendChild(time);
     main.appendChild(title);
     info.appendChild(main);
 
-    const summaryText = typeof alert.summary === "string" ? alert.summary.trim() : "";
+    const rawSummary = typeof alert.summary === "string" ? alert.summary.trim() : "";
+    const summaryText = eqInfo
+      ? (rawSummary && rawSummary.includes("震源地：") && rawSummary.includes("最大震度：") ? rawSummary : eqInfo.text)
+      : rawSummary;
     if (summaryText) {
       const summary = document.createElement("span");
       summary.className = "alert-linkbar-summary";
@@ -911,14 +989,21 @@
       tagSpan.className = "alert-tag";
       tagSpan.textContent = tagText;
 
+      const eqInfo = getEarthquakeDisplayInfo(alert);
+      const titleRaw = String(alert.title || "");
+      const titleText = eqInfo && (!titleRaw.includes("震源地：") || !titleRaw.includes("最大震度："))
+        ? `【地震】${eqInfo.text}`
+        : titleRaw;
+
       const titleSpan = document.createElement("span");
-      titleSpan.textContent = String(alert.title || "");
+      titleSpan.textContent = titleText;
 
       node.appendChild(tagSpan);
       node.appendChild(titleSpan);
 
       const summaryText = typeof alert.summary === "string" ? alert.summary.trim() : "";
-      if (summaryText) {
+      const showSummary = summaryText && !(eqInfo && titleText.includes("震源地：") && titleText.includes("最大震度：") && summaryText.startsWith(`震源地：${eqInfo.epicenter}`));
+      if (showSummary) {
         const dashSpan = document.createElement("span");
         dashSpan.className = "alert-summary-sep";
         dashSpan.setAttribute("aria-hidden", "true");
