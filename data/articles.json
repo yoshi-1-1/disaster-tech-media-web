@@ -1,5 +1,34 @@
 [
   {
+    "id": "article-006",
+    "slug": "article-006-prithvi-eo-2-flood-reliability",
+    "title": "地理空間基盤モデル「Prithvi-EO-2.0」の洪水浸水マッピング運用信頼性：世界19事例での検証結果（arXiv:2606.07780）",
+    "date": "2026-12-24",
+    "published": "2026-12-24T14:04:00+00:00",
+    "category": "GIS・衛星",
+    "tags": [
+      "防災テック",
+      "GIS・衛星",
+      "地理空間基盤モデル",
+      "Prithvi-EO-2.0",
+      "洪水マッピング",
+      "arXiv"
+    ],
+    "summary": "Sen1Floods11でファインチューニングした地理空間基盤モデル「Prithvi-EO-2.0」を、世界6大陸・19件の未知の洪水事例（2017–2025年）で評価した論文（arXiv:2606.07780 v2）の精度・土地被覆別の限界・パイプライン障害要因を整理します。",
+    "highlights": [
+      "未知の洪水19事例でGFMに対する平均F1=0.58（0.12–0.88）・IoU=0.44、F1>0.7は19件中6件。",
+      "農地・草地・湿地で一致度が高い一方、樹林・市街地ではほぼゼロ（高再現率＝過検出傾向）。",
+      "レッドチーミングで4段階・23の障害モードを特定し、前処理が中断原因の42%を占めた。"
+    ],
+    "source_name": "arXiv (cs.AI) / Remote Sensing of Environment (accepted manuscript)",
+    "source_url": "https://arxiv.org/abs/2606.07780",
+    "include_jp_context": true,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false
+  },
+  {
     "id": "article-005",
     "slug": "article-005-wildfire-remote-sensing-datasets",
     "title": "山火事リモートセンシングデータセットの分断課題と標準化論点：PreventionWeb掲載セッションの概要",
