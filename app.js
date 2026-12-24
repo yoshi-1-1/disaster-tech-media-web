@@ -487,9 +487,224 @@
     );
   }
 
+  function getSafeHttpsUrl(rawUrl) {
+    if (typeof rawUrl !== "string") {
+      return null;
+    }
+    const trimmed = rawUrl.trim();
+    if (!trimmed.startsWith("https://")) {
+      return null;
+    }
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === "https:" ? parsed.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function mapAlertSeverityClass(severity) {
+    const val = String(severity || "").toLowerCase();
+    if (val === "high" || val === "red" || val === "critical") {
+      return "is-high";
+    }
+    if (val === "info" || val === "green" || val === "low") {
+      return "is-info";
+    }
+    return "is-moderate";
+  }
+
+  function formatAlertTimeShort(isoStr) {
+    const ts = Date.parse(isoStr || "");
+    if (Number.isNaN(ts)) {
+      return "";
+    }
+    const d = new Date(ts);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function renderAlertLinkbar(alert) {
+    const bar = document.getElementById("alert-linkbar");
+    if (!bar) {
+      return;
+    }
+    clearNode(bar);
+    if (!alert) {
+      bar.hidden = true;
+      return;
+    }
+
+    const main = document.createElement("div");
+    main.className = "alert-linkbar-main";
+
+    const badge = document.createElement("span");
+    badge.className = "alert-linkbar-badge";
+    const sourceText = String(alert.source || "ALERT").trim();
+    badge.textContent = `[${sourceText}]`;
+
+    const title = document.createElement("span");
+    title.className = "alert-linkbar-title";
+    title.textContent = String(alert.title || "");
+
+    main.appendChild(badge);
+    main.appendChild(title);
+
+    const action = document.createElement("div");
+    action.className = "alert-linkbar-action";
+    const safeUrl = getSafeHttpsUrl(alert.url);
+    if (safeUrl) {
+      const link = document.createElement("a");
+      link.className = "alert-linkbar-link";
+      link.href = safeUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "公式情報を開く ↗";
+      action.appendChild(link);
+    } else {
+      const noLink = document.createElement("span");
+      noLink.className = "alert-linkbar-nolink";
+      noLink.textContent = "出典URLなし（テキスト速報）";
+      action.appendChild(noLink);
+    }
+
+    bar.appendChild(main);
+    bar.appendChild(action);
+    bar.hidden = false;
+  }
+
+  function renderAlertEmpty(message) {
+    const track = document.getElementById("alert-ticker-track");
+    if (!track) {
+      return;
+    }
+    track.classList.remove("is-scrolling");
+    track.style.removeProperty("--alert-duration");
+    clearNode(track);
+    track.appendChild(createEl("span", "alert-ticker-empty", message));
+    renderAlertLinkbar(null);
+  }
+
+  function buildAlertGroup(alerts, isClone) {
+    const group = document.createElement("div");
+    group.className = isClone ? "alert-ticker-group is-clone" : "alert-ticker-group";
+    if (isClone) {
+      group.setAttribute("aria-hidden", "true");
+    }
+
+    alerts.forEach((alert, idx) => {
+      const safeUrl = getSafeHttpsUrl(alert.url);
+      const sevClass = mapAlertSeverityClass(alert.severity);
+      const node = safeUrl
+        ? document.createElement("a")
+        : document.createElement("span");
+      node.className = safeUrl
+        ? `alert-item ${sevClass}`
+        : `alert-item ${sevClass} is-selectable`;
+      if (safeUrl) {
+        node.href = safeUrl;
+        node.target = "_blank";
+        node.rel = "noopener noreferrer";
+        if (isClone) {
+          node.tabIndex = -1;
+        }
+      } else if (!isClone) {
+        node.tabIndex = 0;
+        node.setAttribute("role", "button");
+      }
+
+      const typeLabel = String(alert.type || "alert").toUpperCase();
+      const sourceLabel = String(alert.source || "").trim();
+      const timeLabel = formatAlertTimeShort(alert.occurred_at);
+      const prefixParts = [sourceLabel, typeLabel].filter(Boolean).join(" / ");
+      const tagText = timeLabel ? `[${prefixParts} ${timeLabel}]` : `[${prefixParts}]`;
+
+      const tagSpan = document.createElement("span");
+      tagSpan.className = "alert-tag";
+      tagSpan.textContent = tagText;
+
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = String(alert.title || "");
+
+      node.appendChild(tagSpan);
+      node.appendChild(titleSpan);
+
+      const summaryText = typeof alert.summary === "string" ? alert.summary.trim() : "";
+      if (summaryText) {
+        const dashSpan = document.createElement("span");
+        dashSpan.className = "alert-summary-sep";
+        dashSpan.setAttribute("aria-hidden", "true");
+        dashSpan.textContent = "—";
+
+        const summarySpan = document.createElement("span");
+        summarySpan.className = "alert-summary";
+        summarySpan.textContent = summaryText;
+
+        node.appendChild(dashSpan);
+        node.appendChild(summarySpan);
+      }
+
+      const activate = () => renderAlertLinkbar(alert);
+      node.addEventListener("mouseenter", activate);
+      node.addEventListener("focus", activate);
+      if (!safeUrl && !isClone) {
+        node.addEventListener("click", activate);
+        node.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activate();
+          }
+        });
+      }
+
+      group.appendChild(node);
+
+      if (idx < alerts.length - 1) {
+        const sep = document.createElement("span");
+        sep.className = "alert-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "///";
+        group.appendChild(sep);
+      }
+    });
+
+    return group;
+  }
+
+  async function loadAlerts() {
+    const track = document.getElementById("alert-ticker-track");
+    if (!track) {
+      return;
+    }
+    try {
+      const response = await fetch("./data/alerts.json", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      const list = Array.isArray(data && data.alerts) ? data.alerts : [];
+      if (list.length === 0) {
+        renderAlertEmpty("現在、表示対象の速報はありません");
+        return;
+      }
+
+      clearNode(track);
+      track.appendChild(buildAlertGroup(list, false));
+      track.appendChild(buildAlertGroup(list, true));
+      renderAlertLinkbar(list[0]);
+      // 件数に応じて穏やかなスクロール速度に調整
+      const durationSec = Math.max(45, Math.min(280, list.length * 9));
+      track.style.setProperty("--alert-duration", `${durationSec}s`);
+      track.classList.add("is-scrolling");
+    } catch {
+      renderAlertEmpty("現在、表示対象の速報はありません");
+    }
+  }
+
   async function init() {
     bindEvents();
     renderSiteLinks();
+    loadAlerts();
     try {
       const response = await fetch("./data/articles.json", { cache: "no-store" });
       if (!response.ok) {

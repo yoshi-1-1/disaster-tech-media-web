@@ -1067,3 +1067,286 @@ a:hover {
     padding: 1.35rem;
   }
 }
+
+/* ==========================================================================
+   World Alert LED Ticker (Shinkansen Onboard Display Style)
+   ========================================================================== */
+.alert-ticker {
+  background: #070a0e;
+  border-bottom: 1px solid #2b3442;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.alert-ticker-bezel {
+  display: flex;
+  align-items: stretch;
+  min-height: 40px;
+  max-width: 100%;
+  background:
+    radial-gradient(rgba(255, 170, 0, 0.05) 1px, transparent 1px),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    #0b0f14;
+  background-size: 4px 4px, 100% 3px, auto;
+  border-top: 1px solid #1f2733;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.alert-ticker-label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.9rem;
+  background: linear-gradient(180deg, #1b222c 0%, #10151c 100%);
+  border-right: 1px solid #354152;
+  color: #ffaa00;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 6px rgba(255, 170, 0, 0.45);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.alert-ticker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  box-shadow: 0 0 8px rgba(255, 77, 79, 0.85);
+  animation: alert-dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes alert-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.alert-ticker-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 1rem;
+}
+
+.alert-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.alert-ticker-track.is-scrolling {
+  animation: alert-marquee var(--alert-duration, 90s) linear infinite;
+}
+
+.alert-ticker:hover .alert-ticker-track.is-scrolling,
+.alert-ticker:focus-within .alert-ticker-track.is-scrolling {
+  animation-play-state: paused;
+}
+
+@keyframes alert-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.alert-ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding-right: 2.25rem;
+}
+
+.alert-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: #ffaa00;
+  text-shadow: 0 0 6px rgba(255, 170, 0, 0.42);
+  text-decoration: none;
+}
+
+a.alert-item:hover,
+a.alert-item:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+a.alert-item:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 170, 0, 0.65);
+  border-radius: 3px;
+}
+
+.alert-item.is-high {
+  color: #ff4d4f;
+  text-shadow: 0 0 7px rgba(255, 77, 79, 0.5);
+}
+
+.alert-item.is-moderate {
+  color: #ffaa00;
+  text-shadow: 0 0 6px rgba(255, 170, 0, 0.45);
+}
+
+.alert-item.is-info {
+  color: #7cfc00;
+  text-shadow: 0 0 6px rgba(124, 252, 0, 0.35);
+}
+
+.alert-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.alert-sep {
+  color: #4b5563;
+  user-select: none;
+}
+
+.alert-ticker-empty {
+  color: #ffaa00;
+  opacity: 0.82;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 5px rgba(255, 170, 0, 0.3);
+}
+
+@media (max-width: 640px) {
+  .alert-ticker-label {
+    padding: 0 0.6rem;
+    font-size: 0.66rem;
+  }
+
+  .alert-item {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-ticker-dot {
+    animation: none;
+  }
+
+  .alert-ticker-viewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .alert-ticker-track.is-scrolling {
+    animation: none;
+  }
+
+  .alert-ticker-group.is-clone {
+    display: none;
+  }
+}
+
+.alert-summary {
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.alert-summary-sep {
+  opacity: 0.65;
+  margin: 0 0.35rem;
+}
+
+.alert-item.is-selectable {
+  cursor: pointer;
+}
+
+.alert-item.is-selectable:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 170, 0, 0.55);
+  border-radius: 3px;
+}
+
+.alert-linkbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 30px;
+  padding: 0.32rem 0.9rem;
+  background: #0f141b;
+  border-bottom: 1px solid #26303e;
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.alert-linkbar[hidden] {
+  display: none;
+}
+
+.alert-linkbar-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.alert-linkbar-badge {
+  flex: 0 0 auto;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.alert-linkbar-title {
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alert-linkbar-action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.alert-linkbar-link {
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.alert-linkbar-link:hover,
+.alert-linkbar-link:focus-visible {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.alert-linkbar-nolink {
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 640px) {
+  .alert-linkbar {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.72rem;
+  }
+
+  .alert-linkbar-main {
+    width: 100%;
+  }
+}
