@@ -284,6 +284,28 @@
       state.searchQuery.trim() !== "";
     els.resetFilters.hidden = !isFiltered;
 
+    let paperCount = 0;
+    let newsCount = 0;
+    let columnCount = 0;
+    filtered.forEach((article) => {
+      const meta = getSourceTypeMeta(article.source_type);
+      if (!meta) {
+        return;
+      }
+      if (meta.group === "paper") {
+        paperCount += 1;
+      } else if (meta.group === "news") {
+        newsCount += 1;
+      } else if (meta.group === "column") {
+        columnCount += 1;
+      }
+    });
+    const breakdownParts = [`論文${paperCount}件`, `ニュース${newsCount}件`];
+    if (columnCount > 0) {
+      breakdownParts.push(`解説・コラム${columnCount}件`);
+    }
+    const breakdownText = filtered.length > 0 ? `（${breakdownParts.join("・")}）` : "";
+
     if (isFiltered) {
       const parts = [];
       if (state.activeCategory !== "すべて") {
@@ -296,9 +318,9 @@
       if (state.searchQuery.trim() !== "") {
         parts.push(`検索「${state.searchQuery.trim()}」`);
       }
-      els.resultsStatus.textContent = `${parts.join("・")} の一致結果：${filtered.length}件`;
+      els.resultsStatus.textContent = `${parts.join("・")} の一致結果：${filtered.length}件${breakdownText}`;
     } else {
-      els.resultsStatus.textContent = `全 ${filtered.length} 件の記事を表示中`;
+      els.resultsStatus.textContent = `全 ${filtered.length} 件の記事を表示中${breakdownText}`;
     }
 
     if (filtered.length === 0) {

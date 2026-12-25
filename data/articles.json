@@ -1,5 +1,36 @@
 [
   {
+    "id": "article-008",
+    "slug": "article-008-plato-wildfire-open-agent-systems",
+    "title": "機体数・火点が変動する山火事消火シミュレーション向けマルチエージェント強化学習「PLATO」（NeurIPS 2026 / arXiv:2607.25082）",
+    "date": "2026-12-25",
+    "published": "2026-12-25T23:07:00+00:00",
+    "category": "AI・予測",
+    "tags": [
+      "防災テック",
+      "AI・予測",
+      "山火事",
+      "マルチエージェント強化学習",
+      "GNN",
+      "NeurIPS 2026",
+      "arXiv"
+    ],
+    "summary": "参加エージェント数やタスク数が時間とともに変化するオープンなシステム（OASYS）に対し、ポインターネットワークとGNNクリティックを組み合わせた強化学習手法「PLATO」を提案し、山火事消火シミュレーション（MOASEI）で評価したNeurIPS 2026掲載論文（arXiv:2607.25082 v3）を紹介します。",
+    "highlights": [
+      "エージェントの出入り（AO）とタスクの増減（TO）を同時に扱うTaAgO-MG形式を定義。",
+      "ポインターネットワーク型アクターと動的トポロジーのGNNクリティックをMAPPO（CTDE）で学習し、マスク処理や再学習なしで行動空間の変化に対応。",
+      "MOASEIテストベッドの山火事消火ドメインで評価。具体的な改善数値や実機・実現場検証はアブストラクト未記載。"
+    ],
+    "source_name": "arXiv (cs.AI; cs.MA) / NeurIPS 2026 - Alireza Saleh Abadi et al.",
+    "source_url": "https://arxiv.org/abs/2607.25082",
+    "include_jp_context": false,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false,
+    "source_type": "査読採択"
+  },
+  {
     "id": "article-007",
     "slug": "article-007-accumulated-expectations-sar",
     "title": "動的環境での自律エージェント適応を高める「累積期待（accumulated expectations）」：海上捜索救助・航空調査シミュレーション（arXiv:2612.38067）",
