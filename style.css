@@ -5,34 +5,34 @@
 
 :root {
   /* Color Palette: Clean Light Base + Vibrant Editorial Blue */
-  --color-bg: #F8FAFC;
+  --color-bg: #F6F7F5;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F1F5F9;
-  --color-primary: #0066FF;
-  --color-primary-hover: #0052CC;
-  --color-accent: #00A3FF;
-  --color-primary-soft: #EFF6FF;
-  --color-primary-tint: #DBEAFE;
+  --color-surface-subtle: #EEF2EF;
+  --color-primary: #1B4332;
+  --color-primary-hover: #143326;
+  --color-accent: #B08968;
+  --color-primary-soft: #ECF2EE;
+  --color-primary-tint: #D7E3DC;
 
   /* Ink / Typography Colors (WCAG AA aware) */
-  --color-ink: #0F172A;
-  --color-ink-secondary: #334155;
-  --color-ink-muted: #4B5563;
+  --color-ink: #18201C;
+  --color-ink-secondary: #323E38;
+  --color-ink-muted: #4A5650;
 
   /* Alert Dark UI Tokens (Shinkansen LED Ticker / Linkbar / Modal) */
-  --alert-bg: #0B0F14;
-  --alert-surface: #0F141B;
-  --alert-surface-elev: #161D27;
-  --alert-border: #283343;
-  --alert-ink: #F1F5F9;
-  --alert-ink-muted: #A6B4C8;
+  --alert-bg: #101614;
+  --alert-surface: #161E1B;
+  --alert-surface-elev: #1D2723;
+  --alert-border: #2B3833;
+  --alert-ink: #F1F4F2;
+  --alert-ink-muted: #B1BEB7;
 
   /* Borders & Shadows */
-  --color-border: #E2E8F0;
-  --color-border-strong: #CBD5E1;
+  --color-border: #D7E0DA;
+  --color-border-strong: #BECAC2;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 18px 40px rgba(0, 102, 255, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 18px 40px rgba(27, 67, 50, 0.14), 0 4px 12px rgba(24, 32, 28, 0.06);
 
   /* Typography */
   --font-sans: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
@@ -171,7 +171,7 @@ a:hover {
 
 .brand-mark {
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.24);
+  box-shadow: 0 4px 12px rgba(27, 67, 50, 0.24);
   border-radius: 8px;
 }
 
@@ -230,7 +230,7 @@ a:hover {
 .search-input:focus {
   background: var(--color-surface);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.14);
+  box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.14);
   outline: none;
 }
 
@@ -290,7 +290,7 @@ a:hover {
 .category-btn.is-active {
   background: var(--color-primary);
   color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.28);
+  box-shadow: 0 2px 8px rgba(27, 67, 50, 0.28);
 }
 
 /* ==========================================================================
@@ -305,7 +305,7 @@ a:hover {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #0052CC 0%, #0066FF 52%, #0099FF 100%);
+  background: linear-gradient(135deg, #143326 0%, #1B4332 52%, #245540 100%);
   color: #FFFFFF;
   padding: clamp(1.75rem, 4vw, 3rem);
   box-shadow: var(--shadow-lg);
@@ -318,7 +318,7 @@ a:hover {
   pointer-events: none;
   background:
     radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 42%),
-    radial-gradient(circle at 74% 88%, rgba(0, 209, 255, 0.28) 0%, rgba(0, 209, 255, 0) 46%);
+    radial-gradient(circle at 74% 88%, rgba(176, 137, 104, 0.28) 0%, rgba(176, 137, 104, 0) 46%);
 }
 
 .hero-accent::after {
@@ -504,7 +504,7 @@ a:hover {
   margin-bottom: 1.25rem;
   padding: 1rem 1.2rem;
   border-radius: var(--radius-md);
-  border: 1px solid #BFDBFE;
+  border: 1px solid #B7C9BE;
   background: var(--color-primary-soft);
   color: var(--color-ink);
   font-size: 0.92rem;
@@ -533,7 +533,7 @@ a:hover {
 .article-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: #BFDBFE;
+  border-color: #B7C9BE;
 }
 
 .card-top {
@@ -572,8 +572,9 @@ a:hover {
   display: inline-block;
   padding: 0.2rem 0.56rem;
   border-radius: 6px;
-  background: #ECFEFF;
-  color: #0369A1;
+  background: #F4EFE9;
+  color: #7A5B3E;
+  border: 1px solid #DFD0BE;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -806,7 +807,7 @@ a:hover {
   background: var(--color-primary-soft);
   color: var(--color-primary);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.14);
+  box-shadow: 0 6px 16px rgba(27, 67, 50, 0.14);
   text-decoration: none;
 }
 
@@ -1102,8 +1103,8 @@ a:hover {
    JMA Alert LED Ticker (Shinkansen Onboard Display Style)
    ========================================================================== */
 .alert-ticker {
-  background: #070a0e;
-  border-bottom: 1px solid #2b3442;
+  background: #0B100E;
+  border-bottom: 1px solid #2F3D37;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.25);
   overflow: hidden;
 }
@@ -1122,7 +1123,7 @@ a:hover {
       transparent 1px,
       transparent 3px
     ),
-    #0b0f14;
+    #101614;
   background-size: 4px 4px, 100% 3px, auto;
   border-top: 1px solid #1f2733;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -1135,7 +1136,7 @@ a:hover {
   gap: 0.45rem;
   padding: 0 0.9rem;
   background: linear-gradient(180deg, #1b222c 0%, #10151c 100%);
-  border-right: 1px solid #354152;
+  border-right: 1px solid #3A4B43;
   color: #ffaa00;
   font-size: 0.72rem;
   font-weight: 700;
@@ -1311,8 +1312,8 @@ a.alert-item:focus-visible {
   gap: 0.75rem;
   min-height: 30px;
   padding: 0.32rem 0.9rem;
-  background: #0f141b;
-  border-bottom: 1px solid #26303e;
+  background: #161E1B;
+  border-bottom: 1px solid #2B3833;
   color: #cbd5e1;
   font-size: 0.76rem;
   line-height: 1.4;
@@ -1351,14 +1352,14 @@ a.alert-item:focus-visible {
 }
 
 .alert-linkbar-link {
-  color: #60a5fa;
+  color: #C9A685;
   text-decoration: none;
   font-weight: 500;
 }
 
 .alert-linkbar-link:hover,
 .alert-linkbar-link:focus-visible {
-  color: #93c5fd;
+  color: #DEC2A6;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -1408,7 +1409,7 @@ a.alert-item:focus-visible {
 
 .badge-source-type.is-peer-reviewed {
   background: #EFF6FF;
-  border-color: #93C5FD;
+  border-color: #DEC2A6;
   color: #1D4ED8;
 }
 
@@ -1508,13 +1509,13 @@ a.alert-item:focus-visible {
 
 .type-filter-btn:hover,
 .type-filter-btn:focus-visible {
-  color: #0f172a;
+  color: #18201C;
   background: rgba(255, 255, 255, 0.7);
   outline: none;
 }
 
 .type-filter-btn.is-active {
-  background: #0066ff;
+  background: #1B4332;
   color: #ffffff;
 }
 
@@ -1547,7 +1548,7 @@ a.alert-item:focus-visible {
 }
 
 .alert-linkbar:hover {
-  background: #141b24;
+  background: #1C2622;
 }
 
 .alert-linkbar-info {
@@ -1578,8 +1579,8 @@ a.alert-item:focus-visible {
 .alert-linkbar-detail-btn {
   padding: 0.24rem 0.65rem;
   border-radius: 6px;
-  border: 1px solid #3b4b61;
-  background: #19222e;
+  border: 1px solid #44584F;
+  background: #222E29;
   color: #e2e8f0;
   font-size: 0.72rem;
   font-weight: 600;
@@ -1589,8 +1590,8 @@ a.alert-item:focus-visible {
 
 .alert-linkbar-detail-btn:hover,
 .alert-linkbar-detail-btn:focus-visible {
-  border-color: #60a5fa;
-  background: #1e2d40;
+  border-color: #C9A685;
+  background: #283B33;
   outline: none;
 }
 
@@ -1638,8 +1639,8 @@ a.alert-item:focus-visible {
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  border: 1px solid #354152;
-  background: #19222e;
+  border: 1px solid #3A4B43;
+  background: #222E29;
   color: #cbd5e1;
 }
 
@@ -1662,8 +1663,8 @@ a.alert-item:focus-visible {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid #354152;
-  background: #161e29;
+  border: 1px solid #3A4B43;
+  background: #1D2723;
   color: #cbd5e1;
   font-size: 1.2rem;
   line-height: 1;
@@ -1672,7 +1673,7 @@ a.alert-item:focus-visible {
 
 .alert-modal-close:hover,
 .alert-modal-close:focus-visible {
-  border-color: #60a5fa;
+  border-color: #C9A685;
   color: #ffffff;
   outline: none;
 }
@@ -1695,8 +1696,8 @@ a.alert-item:focus-visible {
   margin: 0 0 1.25rem;
   padding: 0.85rem 0.95rem;
   border-radius: 10px;
-  border: 1px solid #26303e;
-  background: #0b0f14;
+  border: 1px solid #2B3833;
+  background: #101614;
   color: #e2e8f0;
   font-size: 0.92rem;
   line-height: 1.7;
@@ -1709,7 +1710,7 @@ a.alert-item:focus-visible {
   flex-wrap: wrap;
   gap: 0.75rem;
   padding-top: 0.9rem;
-  border-top: 1px solid #26303e;
+  border-top: 1px solid #2B3833;
 }
 
 .alert-modal-source {
@@ -1722,7 +1723,7 @@ a.alert-item:focus-visible {
   align-items: center;
   padding: 0.48rem 0.95rem;
   border-radius: 8px;
-  background: #0066ff;
+  background: #1B4332;
   color: #ffffff;
   font-size: 0.82rem;
   font-weight: 600;
@@ -1731,7 +1732,7 @@ a.alert-item:focus-visible {
 
 .alert-modal-portal-btn:hover,
 .alert-modal-portal-btn:focus-visible {
-  background: #0052cc;
+  background: #143326;
   outline: none;
 }
 
@@ -1748,14 +1749,14 @@ a.alert-item:focus-visible {
 }
 
 .alert-ticker-note a {
-  color: #7CC0FF;
+  color: #D4B393;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .alert-ticker-note a:hover,
 .alert-ticker-note a:focus-visible {
-  color: #B3DAFF;
+  color: #E7CFAF;
   outline: none;
 }
 
@@ -1846,9 +1847,53 @@ a.alert-item:focus-visible {
   align-items: center;
   padding: 0.28rem 0.68rem;
   border-radius: 8px;
-  border: 1px solid #354152;
-  background: #161e29;
+  border: 1px solid #3A4B43;
+  background: #1D2723;
   color: #f8fafc;
   font-size: 0.84rem;
   font-weight: 700;
+}
+
+/* ==========================================================================
+   BTJ Brand Logo & Divider (Transparent PNG, No Card/Shadow)
+   ========================================================================== */
+:root {
+  --color-accent-ink: #7A5B3E;
+}
+
+.site-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.brand-divider {
+  display: inline-block;
+  width: 1px;
+  height: 28px;
+  background-color: var(--color-border-strong);
+  flex-shrink: 0;
+}
+
+.brand-sub {
+  color: var(--color-accent-ink);
+}
+
+.panel-eyebrow {
+  color: var(--color-accent-ink);
+}
+
+@media (max-width: 640px) {
+  .site-logo {
+    height: 28px;
+  }
+
+  .brand-divider {
+    height: 22px;
+  }
 }
