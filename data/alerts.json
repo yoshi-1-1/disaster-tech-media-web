@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:38:29.555424+00:00",
+  "updated_at": "2026-12-24T23:31:20.416210+00:00",
   "sources": [
     "気象庁（地震・火山）",
     "気象庁（気象警報・注意報等）"
@@ -50,7 +50,7 @@
       "type": "地震",
       "severity": "green",
       "title": "【地震】震源地：調査中 / 最大震度：調査中",
-      "summary": "震源地：調査中 / 最大震度：調査中 — 【震度速報】２５日０８時００分ころ、地震による強い揺れを感じました。震度３以上が観測された地域をお知らせします。",
+      "summary": "震源地：調査中 / 最大震度：調査中",
       "occurred_at": "2026-12-24T23:03:06+00:00",
       "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
       "source": "気象庁",
@@ -63,7 +63,7 @@
       "type": "地震",
       "severity": "green",
       "title": "【地震】震源地：調査中 / 最大震度：調査中",
-      "summary": "震源地：調査中 / 最大震度：調査中 — 【震度速報】２５日０８時００分ころ、地震による強い揺れを感じました。震度３以上が観測された地域をお知らせします。",
+      "summary": "震源地：調査中 / 最大震度：調査中",
       "occurred_at": "2026-12-24T23:02:06+00:00",
       "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
       "source": "気象庁",
@@ -72,43 +72,13 @@
       "magnitude": ""
     },
     {
-      "id": "jma-oper/xml/data/20261224233329_0_VPWW53_430000.xml",
-      "type": "気象警報",
-      "severity": "red",
-      "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【熊本県気象警報・注意報】熊本、天草・芦北地方では、強風に注意してください。",
-      "occurred_at": "2026-12-24T23:33:27+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20261224233329_0_VPWW54_430000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【熊本県気象警報・注意報】熊本、天草・芦北地方では、強風に注意してください。",
-      "occurred_at": "2026-12-24T23:33:27+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20261224233326_0_VPWW58_430000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
-      "summary": "【熊本県暴風（雪）警報・注意報】熊本、天草・芦北地方では、強風に注意してください。",
-      "occurred_at": "2026-12-24T23:33:26+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20261224233326_0_VPWW61_430000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（その他注意報）",
-      "summary": "【熊本県雷注意報】注意報を解除します。",
-      "occurred_at": "2026-12-24T23:33:26+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
+      "id": "jma-oper/xml/data/20261224231053_0_VPFJ51_017000.xml",
+      "type": "防災情報",
+      "severity": "green",
+      "title": "【防災情報】府県気象解説情報",
+      "summary": "【渡島・檜山地方気象解説情報（大雪・風雪）】渡島地方では２６日未明から朝にかけて大雪に、渡島西部では２５日夜遅くから２６日未明にかけて、檜山奥尻島では２５日夜…",
+      "occurred_at": "2026-12-24T23:10:52+00:00",
+      "url": "https://www.jma.go.jp/bosai/",
       "source": "気象庁"
     },
     {
@@ -119,16 +89,6 @@
       "summary": "【渡島・檜山地方気象解説情報（大雪・風雪）】渡島地方では２６日未明から朝にかけて大雪に、渡島西部では２５日夜遅くから２６日未明にかけて、檜山奥尻島では２５日夜…",
       "occurred_at": "2026-12-24T23:10:52+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20261224231053_0_VPFJ51_017000.xml",
-      "type": "防災情報",
-      "severity": "green",
-      "title": "【防災情報】府県気象解説情報",
-      "summary": "【渡島・檜山地方気象解説情報（大雪・風雪）】渡島地方では２６日未明から朝にかけて大雪に、渡島西部では２５日夜遅くから２６日未明にかけて、檜山奥尻島では２５日夜…",
-      "occurred_at": "2026-12-24T23:10:52+00:00",
-      "url": "https://www.jma.go.jp/bosai/",
       "source": "気象庁"
     },
     {
@@ -312,12 +272,52 @@
       "source": "気象庁"
     },
     {
+      "id": "jma-oper/xml/data/20261224221333_0_VPWW58_440000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
+      "summary": "【大分県暴風（雪）警報・注意報】中部、北部、南部では、強風に注意してください。",
+      "occurred_at": "2026-12-24T22:13:33+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
       "id": "jma-oper/xml/data/20261224221333_0_VPWW59_440000.xml",
       "type": "気象警報",
       "severity": "orange",
       "title": "【気象警報】気象警報・注意報（Ｒ０６）（波浪）",
       "summary": "【大分県波浪警報・注意報】南部では、高波に注意してください。",
       "occurred_at": "2026-12-24T22:13:33+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20261224221127_0_VPWW53_030000.xml",
+      "type": "気象警報",
+      "severity": "red",
+      "title": "【気象警報】気象特別警報・警報・注意報",
+      "summary": "【岩手県気象警報・注意報】岩手県では、大雪や電線等への着雪に注意してください。",
+      "occurred_at": "2026-12-24T22:11:25+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20261224221127_0_VPWW54_030000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
+      "summary": "【岩手県気象警報・注意報】岩手県では、大雪や電線等への着雪に注意してください。",
+      "occurred_at": "2026-12-24T22:11:25+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20261224221118_0_VPWW61_030000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（その他注意報）",
+      "summary": "【岩手県着雪注意報】岩手県では、電線等への着雪に注意してください。",
+      "occurred_at": "2026-12-24T22:11:18+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     }

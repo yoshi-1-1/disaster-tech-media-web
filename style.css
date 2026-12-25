@@ -14,10 +14,18 @@
   --color-primary-soft: #EFF6FF;
   --color-primary-tint: #DBEAFE;
 
-  /* Ink / Typography Colors */
+  /* Ink / Typography Colors (WCAG AA aware) */
   --color-ink: #0F172A;
   --color-ink-secondary: #334155;
-  --color-ink-muted: #64748B;
+  --color-ink-muted: #4B5563;
+
+  /* Alert Dark UI Tokens (Shinkansen LED Ticker / Linkbar / Modal) */
+  --alert-bg: #0B0F14;
+  --alert-surface: #0F141B;
+  --alert-surface-elev: #161D27;
+  --alert-border: #283343;
+  --alert-ink: #F1F5F9;
+  --alert-ink-muted: #A6B4C8;
 
   /* Borders & Shadows */
   --color-border: #E2E8F0;
@@ -55,10 +63,13 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: var(--leading-body);
@@ -243,13 +254,8 @@ a:hover {
 
 /* Category Navigation */
 .category-nav {
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.category-nav::-webkit-scrollbar {
-  display: none;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .category-list {
@@ -258,8 +264,8 @@ a:hover {
   padding: 0 0 2px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.45rem;
-  white-space: nowrap;
 }
 
 .category-btn {
@@ -514,6 +520,8 @@ a:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
+  max-width: 100%;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -532,6 +540,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .card-meta-row {
@@ -591,6 +600,7 @@ a:hover {
   font-weight: 700;
   line-height: 1.48;
   color: var(--color-ink);
+  overflow-wrap: anywhere;
 }
 
 .card-title-btn {
@@ -602,6 +612,7 @@ a:hover {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
 .card-title-btn:hover {
@@ -613,6 +624,7 @@ a:hover {
   font-size: 0.9rem;
   line-height: 1.68;
   color: var(--color-ink-secondary);
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -627,12 +639,14 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .card-source {
   font-size: 0.78rem;
   color: var(--color-ink-muted);
   min-width: 0;
+  flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -646,7 +660,8 @@ a:hover {
   font-family: inherit;
   font-size: 0.84rem;
   font-weight: 700;
-  padding: 0.25rem 0.35rem;
+  min-height: 36px;
+  padding: 0.3rem 0.45rem;
   border-radius: 6px;
   cursor: pointer;
   flex-shrink: 0;
@@ -1041,13 +1056,14 @@ a:hover {
   }
 
   .footer-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
   .articles-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 
   .search-form {
@@ -1055,16 +1071,30 @@ a:hover {
   }
 
   .policy-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-btn {
+    min-height: 38px;
+    padding: 0.42rem 0.78rem;
+  }
+
+  .article-card {
+    padding: 1.2rem;
+  }
+
+  .card-read-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.55rem;
   }
 
   .hero-card {
-    padding: 1.5rem;
+    padding: 1.35rem;
   }
 
   .about-panel,
   .modal-surface {
-    padding: 1.35rem;
+    padding: 1.25rem;
   }
 }
 
@@ -1369,40 +1399,40 @@ a.alert-item:focus-visible {
   color: #ffffff;
 }
 
-/* 論文：落ち着いた藍／スレート紫系で「研究段階」を直感的に区別 */
+/* 論文：落ち着いた低彩度ティント＋明瞭な文字色・繊細な枠線 */
 .badge-source-type.is-preprint {
-  background: #5b21b6;
-  border-color: #5b21b6;
-  color: #ffffff;
+  background: #F3F0FF;
+  border-color: #C4B5FD;
+  color: #5B21B6;
 }
 
 .badge-source-type.is-peer-reviewed {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-  color: #ffffff;
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1D4ED8;
 }
 
-/* ニュース：緑／アンバー系で「運用事例・公式告知」を区別 */
+/* ニュース：落ち着いた緑／アンバー系ティント */
 .badge-source-type.is-operational {
-  background: #047857;
-  border-color: #047857;
-  color: #ffffff;
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #047857;
 }
 
 .badge-source-type.is-notice {
-  background: #b45309;
-  border-color: #b45309;
-  color: #ffffff;
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  color: #92400E;
 }
 
 .badge-source-type.is-column {
-  background: #0f766e;
-  border-color: #0f766e;
-  color: #ffffff;
+  background: #F0FDFA;
+  border-color: #5EEAD4;
+  color: #0F766E;
 }
 
 .hero-source-type {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.32);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
 }
 
 /* 技術分野タグ：種別バッジより控えめな枠線スタイル */
@@ -1566,12 +1596,13 @@ a.alert-item:focus-visible {
 
 .alert-modal {
   padding: 0;
-  border: 1px solid #2e3b4e;
+  border: 1px solid var(--alert-border);
   border-radius: 14px;
-  background: #0f141b;
-  color: #e2e8f0;
-  width: min(620px, calc(100vw - 2rem));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  background: var(--alert-surface);
+  color: var(--alert-ink);
+  width: min(calc(100% - 24px), 620px);
+  max-width: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
 }
 
 .alert-modal::backdrop {
@@ -1581,6 +1612,8 @@ a.alert-item:focus-visible {
 
 .alert-modal-surface {
   padding: 1.35rem 1.4rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .alert-modal-header {
@@ -1704,36 +1737,54 @@ a.alert-item:focus-visible {
 
 .alert-ticker-note {
   margin: 0;
-  padding: 0.22rem 0.9rem 0.3rem;
-  background: #0b0f14;
-  border-bottom: 1px solid #1e293b;
-  color: #94a3b8;
-  font-size: 0.68rem;
-  line-height: 1.4;
+  padding: 0.28rem 0.9rem 0.36rem;
+  background: var(--alert-bg);
+  border-bottom: 1px solid var(--alert-border);
+  color: var(--alert-ink-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
   text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .alert-ticker-note a {
-  color: #60a5fa;
+  color: #7CC0FF;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .alert-ticker-note a:hover,
 .alert-ticker-note a:focus-visible {
-  color: #93c5fd;
+  color: #B3DAFF;
   outline: none;
 }
 
 @media (max-width: 640px) {
   .alert-ticker-note {
     text-align: left;
-    padding: 0.28rem 0.65rem 0.34rem;
-    font-size: 0.68rem;
+    padding: 0.32rem 0.75rem 0.38rem;
+    font-size: 0.7rem;
+  }
+
+  .alert-linkbar-info {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .alert-linkbar-main {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .alert-linkbar-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .alert-linkbar-summary {
     white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--alert-ink-muted);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -1743,14 +1794,14 @@ a.alert-item:focus-visible {
 
   .alert-linkbar-action {
     width: 100%;
-    margin-top: 0.2rem;
+    margin-top: 0.25rem;
   }
 
   .alert-linkbar-detail-btn {
     width: 100%;
     min-height: 40px;
     padding: 0.5rem 0.85rem;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
   }
 
   .alert-modal-surface {
