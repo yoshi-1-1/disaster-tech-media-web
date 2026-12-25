@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 公開URL確定後にコメントを外し、実際の公開URLへ差し替えてください
+# Sitemap: https://REPLACE_WITH_PUBLIC_URL/sitemap.xml
