@@ -57,6 +57,19 @@
     };
   }
 
+  function createSourceTypeBadge(typeMeta, extraClass) {
+    const className = extraClass
+      ? `badge-source-type ${extraClass} ${typeMeta.modifier}`
+      : `badge-source-type ${typeMeta.modifier}`;
+    const badge = createEl("span", className, typeMeta.label);
+    if (typeMeta.label === "論文・未査読") {
+      const a11yText = "論文・未査読（査読前プレプリント・研究段階）";
+      badge.setAttribute("title", a11yText);
+      badge.setAttribute("aria-label", a11yText);
+    }
+    return badge;
+  }
+
   const state = {
     articles: [],
     activeCategory: "すべて",
@@ -138,9 +151,7 @@
     const metaRow = createEl("div", "hero-meta-row");
     metaRow.appendChild(createEl("span", "hero-eyebrow", "FEATURED"));
     if (typeMeta) {
-      metaRow.appendChild(
-        createEl("span", `badge-source-type hero-source-type ${typeMeta.modifier}`, typeMeta.label)
-      );
+      metaRow.appendChild(createSourceTypeBadge(typeMeta, "hero-source-type"));
     }
     metaRow.appendChild(createEl("span", "hero-category", article.category || "特集"));
     if (article.date) {
@@ -188,7 +199,7 @@
 
     const typeMeta = getSourceTypeMeta(article.source_type);
     if (typeMeta) {
-      badges.appendChild(createEl("span", `badge-source-type ${typeMeta.modifier}`, typeMeta.label));
+      badges.appendChild(createSourceTypeBadge(typeMeta));
     }
     badges.appendChild(createEl("span", "badge-category", article.category || "未分類"));
     if (article.include_jp_context) {
@@ -310,7 +321,7 @@
     clearNode(els.modalBadges);
     const typeMeta = getSourceTypeMeta(article.source_type);
     if (typeMeta) {
-      els.modalBadges.appendChild(createEl("span", `badge-source-type ${typeMeta.modifier}`, typeMeta.label));
+      els.modalBadges.appendChild(createSourceTypeBadge(typeMeta));
     }
     els.modalBadges.appendChild(createEl("span", "badge-category", article.category || "未分類"));
     if (article.include_jp_context) {
