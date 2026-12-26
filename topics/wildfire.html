@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山火事テック3層比較（カメラ監視・衛星・消火AI） | Bosai Tech Journal</title>
+  <meta name="description" content="山火事に対する「早期検知（地上カメラ×AI）」「観測・データ基盤（衛星・航空機EO / STAC標準化）」「消火意思決定（マルチエージェント強化学習）」の3層を、一次情報ベースで横断比較する特集ページ。">
+  <link rel="canonical" href="https://yoshi-1-1.github.io/disaster-tech-media-web/topics/wildfire.html">
+  <meta property="og:title" content="山火事テック3層比較（カメラ監視・衛星・消火AI） | Bosai Tech Journal" />
+  <meta property="og:description" content="山火事に対する「早期検知（地上カメラ×AI）」「観測・データ基盤（衛星・航空機EO / STAC標準化）」「消火意思決定（マルチエージェント強化学習）」の3層を、一次情報ベースで横断比較する特集ページ。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://yoshi-1-1.github.io/disaster-tech-media-web/topics/wildfire.html" />
+  <meta property="og:image" content="https://yoshi-1-1.github.io/disaster-tech-media-web/assets/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <a href="../index.html" class="brand" aria-label="Bosai Tech Journal ホーム">
+          <img src="../assets/btj-logo.png" alt="BTJ - Bosai Tech Journal" class="site-logo">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name">Bosai Tech Journal</span>
+            <span class="brand-sub">防災テック一次情報メディア</span>
+          </span>
+        </a>
+        <a href="../index.html" class="article-back-link">← 記事一覧へ戻る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main article-page-main">
+    <div class="container topic-page-container">
+      <nav class="article-breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>特集：山火事テック</span>
+      </nav>
+
+      <article class="article-detail-card">
+        <div class="card-meta-row article-detail-meta">
+          <div class="card-badges">
+            <span class="badge-category">特集ハブ</span>
+            <span class="badge-jp">3層比較</span>
+          </div>
+          <time class="card-date" datetime="2026-12-25">更新日：2026-12-25</time>
+        </div>
+
+        <h1 class="article-detail-title">山火事テック3層比較：カメラ監視・衛星データ・消火AI</h1>
+        <p class="article-detail-summary">山火事に対する「早期検知（地上カメラ×AI）」「観測・データ基盤（衛星・航空機EO / STAC標準化）」「消火意思決定（マルチエージェント強化学習）」の3層を、一次情報ベースで横断比較する特集ページ。</p>
+
+        <section class="topic-compare-section" aria-labelledby="compare-heading">
+          <h2 id="compare-heading" class="article-section-heading">フェーズ別・3層比較表</h2>
+          <p class="topic-scroll-hint">※モバイル画面では表を左右にスクロールできます。</p>
+          <div class="topic-table-wrap" role="region" aria-labelledby="compare-heading" tabindex="0">
+            <table class="topic-compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">フェーズ</th>
+                  <th scope="col">技術領域</th>
+                  <th scope="col">検証ステータス</th>
+                  <th scope="col">一次情報リンク</th>
+                  <th scope="col">個別記事リンク</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row" class="topic-col-phase">早期検知</th>
+                <td>地上カメラ × AI監視網（ALERTCalifornia）</td>
+                <td><span class="badge-source-type is-operational">ニュース・実運用</span></td>
+                <td><a href="https://www.fire.ca.gov/our-impact/achievements/technological-innovation-and-workforce-expansion" target="_blank" rel="noopener noreferrer">CAL FIRE / UC San Diego (ALERTCalifornia) ↗</a></td>
+                <td><a href="../articles/article-001.html">911通報より先に山火事を見つけるAI監視網「ALERTCalifornia」の仕組みと、日本の防災現場での現実解</a></td>
+              </tr>
+              <tr>
+                <th scope="row" class="topic-col-phase">観測・データ基盤</th>
+                <td>衛星・航空機リモートセンシング / STAC標準化</td>
+                <td><span class="badge-source-type is-notice">ニュース・案内</span></td>
+                <td><a href="https://www.preventionweb.net/news/remote-sensing-derived-datasets-wildfires-data-acquisition-and-fusion-dataset-curation" target="_blank" rel="noopener noreferrer">PreventionWeb (UNDRR) ↗</a></td>
+                <td><a href="../articles/article-005.html">山火事リモートセンシングデータセットの分断課題と標準化論点：PreventionWeb掲載セッションの概要</a></td>
+              </tr>
+              <tr>
+                <th scope="row" class="topic-col-phase">消火意思決定（研究）</th>
+                <td>マルチエージェント強化学習（PLATO）</td>
+                <td><span class="badge-source-type is-peer-reviewed">論文・査読済</span></td>
+                <td><a href="https://arxiv.org/abs/2607.25082" target="_blank" rel="noopener noreferrer">arXiv (cs.AI; cs.MA) / NeurIPS 2026 - Alireza Saleh Abadi et al. ↗</a></td>
+                <td><a href="../articles/article-008.html">機体数・火点が変動する山火事消火シミュレーション向けマルチエージェント強化学習「PLATO」（NeurIPS 2026 / arXiv:2607.25082）</a></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="article-highlights-section" aria-labelledby="topic-note-heading">
+          <h2 id="topic-note-heading" class="article-section-heading">この比較表の読み方</h2>
+          <ul class="modal-highlights article-detail-highlights">
+            <li><strong>実運用（早期検知）</strong>：地上カメラ網と人間介在型（Human-in-the-loop）の運用実績。</li>
+            <li><strong>観測・データ基盤</strong>：光学・熱赤外・SAR等のマルチセンサー統合とSTAC標準化の論点整理。</li>
+            <li><strong>研究段階（消火AI）</strong>：査読採択論文（NeurIPS 2026）に基づくシミュレーション評価であり、現場導入には追加検証が必要。</li>
+          </ul>
+        </section>
+
+        <div class="article-bottom-nav">
+          <a href="../index.html" class="btn-ghost">← トップページ・記事一覧へ戻る</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">Bosai Tech Journal</p>
+        <p class="footer-meta">Disaster Tech × AI / ドローン / GIS・衛星 / ロボティクス</p>
+      </div>
+      <div class="footer-disclaimer">
+        <p class="disclaimer-title">免責事項（重要）</p>
+        <p class="disclaimer-text">
+          本サイトは海外の防災テクノロジーに関する一次情報の解説・調査を目的としたメディアであり、公的な防災・避難情報の代替ではありません。実際の災害時における避難行動や安全判断は、必ず気象庁およびお住まいの自治体が発表する公式情報を最優先にご確認ください。
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
