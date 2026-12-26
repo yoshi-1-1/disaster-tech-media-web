@@ -1,5 +1,36 @@
 [
   {
+    "id": "article-009",
+    "slug": "article-009-great-lakes-compound-flood-model",
+    "title": "沿岸・外水・内水の3種洪水を同時評価する複合洪水モデル：ミシガン大学ら、参加型GISで排水データ不足を補完（Natural Hazards掲載）",
+    "date": "2026-12-26",
+    "published": "2026-12-26T15:12:00+00:00",
+    "category": "GIS・衛星",
+    "tags": [
+      "防災テック",
+      "GIS・衛星",
+      "洪水",
+      "複合洪水",
+      "PPGIS",
+      "流体力学モデル",
+      "Natural Hazards"
+    ],
+    "summary": "ミシガン大学工学部主導・ウィスコンシン大学マディソン校共同研究チームが、沿岸浸水（高潮・越波）・外水氾濫・内水氾濫の3種洪水とその相互作用を同時評価できる複合洪水モデルを査読誌Natural Hazardsに発表。住民参加型GIS（PPGIS）と写真記録で雨水管データの欠損を補い、ミシガン湖沿岸2地域で浸水精度90%強を達成した一次情報を整理します。",
+    "highlights": [
+      "沿岸（高潮・静振・越波）・外水（河川氾濫）・内水（豪雨湛水）の3種洪水と相互作用を、水深平均流体力学モデル×スペクトル波浪モデルで連成評価。",
+      "雨水管・浸水深データの欠損に対し、参加型GIS（PPGIS）と住民提供写真から「等価地表浸透率」を推定して排水速度を定量化。",
+      "ミシガン湖沿岸2地域（ベリエン郡・ミルウォーキー）の過去暴風データで浸水精度90%強（ステークホルダー提供データ比）。原論文全文の計算コスト・詳細指標は未参照。"
+    ],
+    "source_name": "PreventionWeb (UNDRR) / University of Michigan Engineering (Natural Hazards)",
+    "source_url": "https://www.preventionweb.net/news/mitigating-great-lakes-flooding-new-tool-assesses-all-three-flood-types",
+    "include_jp_context": true,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false,
+    "source_type": "査読採択"
+  },
+  {
     "id": "article-008",
     "slug": "article-008-plato-wildfire-open-agent-systems",
     "title": "機体数・火点が変動する山火事消火シミュレーション向けマルチエージェント強化学習「PLATO」（NeurIPS 2026 / arXiv:2607.25082）",
