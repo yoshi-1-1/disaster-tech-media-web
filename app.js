@@ -139,6 +139,17 @@
     }
   }
 
+  function getSafeArticlePageUrl(article) {
+    if (!article || typeof article.id !== "string") {
+      return null;
+    }
+    const id = article.id.trim();
+    if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(id)) {
+      return null;
+    }
+    return `./articles/${id}.html`;
+  }
+
   function renderHero(article) {
     clearNode(els.heroContent);
     if (!article) {
@@ -173,6 +184,13 @@
     readBtn.type = "button";
     readBtn.addEventListener("click", () => openArticleModal(article));
     actions.appendChild(readBtn);
+
+    const articlePageUrl = getSafeArticlePageUrl(article);
+    if (articlePageUrl) {
+      const pageLink = createEl("a", "btn-hero-secondary", "個別記事ページへ →");
+      pageLink.href = articlePageUrl;
+      actions.appendChild(pageLink);
+    }
 
     const safeUrl = getSafeExternalUrl(article.source_url);
     if (safeUrl) {
@@ -230,11 +248,20 @@
     const sourceText = createEl("span", "card-source", `出典：${article.source_name || "確認中"}`);
     sourceText.title = article.source_name || "";
 
-    const readBtn = createEl("button", "card-read-btn", "概要を読む →");
+    const footerActions = createEl("div", "card-footer-actions");
+    const readBtn = createEl("button", "card-read-btn", "概要");
     readBtn.type = "button";
     readBtn.addEventListener("click", () => openArticleModal(article));
+    footerActions.appendChild(readBtn);
 
-    footer.append(sourceText, readBtn);
+    const articlePageUrl = getSafeArticlePageUrl(article);
+    if (articlePageUrl) {
+      const detailLink = createEl("a", "card-detail-link", "記事ページ →");
+      detailLink.href = articlePageUrl;
+      footerActions.appendChild(detailLink);
+    }
+
+    footer.append(sourceText, footerActions);
     card.append(top, footer);
     return card;
   }
@@ -380,6 +407,12 @@
     els.modalSourceName.textContent = article.source_name || "確認中";
 
     clearNode(els.modalActions);
+    const articlePageUrl = getSafeArticlePageUrl(article);
+    if (articlePageUrl) {
+      const pageLink = createEl("a", "btn-ghost", "個別記事ページへ →");
+      pageLink.href = articlePageUrl;
+      els.modalActions.appendChild(pageLink);
+    }
     const safeUrl = getSafeExternalUrl(article.source_url);
     if (safeUrl) {
       const extLink = createEl("a", "btn-primary", "一次ソースを開く");

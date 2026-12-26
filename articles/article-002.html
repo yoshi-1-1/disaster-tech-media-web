@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冠水道路に特化した自動運転向けマルチモーダルデータセット「FRED」の概要（arXiv:2605.22018） | Bosai Tech Journal</title>
+  <meta name="description" content="冠水した道路環境での自動運転・水害ハザード検知を対象としたマルチモーダルデータセット「FRED」（arXiv:2605.22018 v3）のセンサー構成、収録条件、公開形式、防災上の意義を一次情報（アブストラクト）に基づき整理します。">
+  <link rel="canonical" href="https://yoshi-1-1.github.io/disaster-tech-media-web/articles/article-002.html">
+  <meta property="og:title" content="冠水道路に特化した自動運転向けマルチモーダルデータセット「FRED」の概要（arXiv:2605.22018） | Bosai Tech Journal" />
+  <meta property="og:description" content="冠水した道路環境での自動運転・水害ハザード検知を対象としたマルチモーダルデータセット「FRED」（arXiv:2605.22018 v3）のセンサー構成、収録条件、公開形式、防災上の意義を一次情報（アブストラクト）に基づき整理します。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://yoshi-1-1.github.io/disaster-tech-media-web/articles/article-002.html" />
+  <meta property="og:image" content="https://yoshi-1-1.github.io/disaster-tech-media-web/assets/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "冠水道路に特化した自動運転向けマルチモーダルデータセット「FRED」の概要（arXiv:2605.22018）",
+  "description": "冠水した道路環境での自動運転・水害ハザード検知を対象としたマルチモーダルデータセット「FRED」（arXiv:2605.22018 v3）のセンサー構成、収録条件、公開形式、防災上の意義を一次情報（アブストラクト）に基づき整理します。",
+  "datePublished": "2026-12-22",
+  "inLanguage": "ja",
+  "articleSection": "ロボティクス",
+  "image": "https://yoshi-1-1.github.io/disaster-tech-media-web/assets/ogp.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bosai Tech Journal",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://yoshi-1-1.github.io/disaster-tech-media-web/assets/btj-logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://yoshi-1-1.github.io/disaster-tech-media-web/articles/article-002.html"
+  },
+  "citation": "https://arxiv.org/abs/2605.22018"
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <a href="../index.html" class="brand" aria-label="Bosai Tech Journal ホーム">
+          <img src="../assets/btj-logo.png" alt="BTJ - Bosai Tech Journal" class="site-logo">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name">Bosai Tech Journal</span>
+            <span class="brand-sub">防災テック一次情報メディア</span>
+          </span>
+        </a>
+        <a href="../index.html" class="article-back-link">← 記事一覧へ戻る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main article-page-main">
+    <div class="container article-page-container">
+      <nav class="article-breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>ロボティクス</span>
+      </nav>
+
+      <article class="article-detail-card">
+        <div class="card-meta-row article-detail-meta">
+          <div class="card-badges">
+          <span class="badge-source-type is-preprint" title="論文・未査読（査読前プレプリント・研究段階）" aria-label="論文・未査読（査読前プレプリント・研究段階）">論文・未査読</span>
+          <span class="badge-category">ロボティクス</span>
+          </div>
+          <time class="card-date" datetime="2026-12-22">公開日：2026-12-22</time>
+        </div>
+
+        <h1 class="article-detail-title">冠水道路に特化した自動運転向けマルチモーダルデータセット「FRED」の概要（arXiv:2605.22018）</h1>
+        <p class="article-detail-summary">冠水した道路環境での自動運転・水害ハザード検知を対象としたマルチモーダルデータセット「FRED」（arXiv:2605.22018 v3）のセンサー構成、収録条件、公開形式、防災上の意義を一次情報（アブストラクト）に基づき整理します。</p>
+      <p class="modal-paper-note article-paper-note">※未査読プレプリント：実運用前の研究・検証段階です</p>
+
+        <section class="article-highlights-section" aria-labelledby="highlights-heading">
+          <h2 id="highlights-heading" class="article-section-heading">この記事の要点</h2>
+          <ul class="modal-highlights article-detail-highlights">
+          <li>2.3 MPカメラ、64ビーム360度LiDAR、RTK GNSS補正付きIMUを用い、5つの異なる地点で洪水発生中・発生後と乾燥時のデータを収録。</li>
+          <li>セマンティックラベルと位置・速度情報を備え、単一センサー／センサーフュージョンの水害検知や自己位置推定・SLAMの評価に対応。</li>
+          <li>既存ツール連携向けのKITTIスタイル形式と、直接リプレイ可能なRTMaps形式の2形式で公開。</li>
+          </ul>
+        </section>
+      <section class="article-tags-section" aria-label="関連タグ">
+        <ul class="article-tag-list">
+          <li class="article-tag-chip">#防災テック</li>
+          <li class="article-tag-chip">#自動運転</li>
+          <li class="article-tag-chip">#冠水検知</li>
+          <li class="article-tag-chip">#LiDAR</li>
+          <li class="article-tag-chip">#データセット</li>
+          <li class="article-tag-chip">#SLAM</li>
+        </ul>
+      </section>
+
+        <section class="article-source-box" aria-labelledby="source-heading">
+          <div class="article-source-meta">
+            <h2 id="source-heading" class="source-caption">一次ソース・出典</h2>
+            <p class="source-name">arXiv (cs.CV / cs.AI / cs.RO) - Connor Malone et al.</p>
+          </div>
+          <div class="article-source-actions">
+            <a class="btn-primary" href="https://arxiv.org/abs/2605.22018" target="_blank" rel="noopener noreferrer">一次ソース（公式・原論文）を開く ↗</a>
+          </div>
+        </section>
+
+        <div class="article-bottom-nav">
+          <a href="../index.html" class="btn-ghost">← トップページ・記事一覧へ戻る</a>
+        </div>
+      </article>
+      <section class="related-section" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="related-heading">同じカテゴリ（ロボティクス）の関連記事</h2>
+        <div class="related-grid">
+          <article class="related-card">
+            <div class="card-meta-row">
+              <div class="card-badges">
+                <span class="badge-source-type is-preprint">論文・未査読</span>
+                <span class="badge-category">ロボティクス</span>
+              </div>
+              <time class="card-date" datetime="2026-12-24">2026-12-24</time>
+            </div>
+            <h3 class="related-card-title">
+              <a href="./article-007.html">動的環境での自律エージェント適応を高める「累積期待（accumulated expectations）」：海上捜索救助・航空調査シミュレーション（arXiv:2612.38067）</a>
+            </h3>
+            <p class="related-card-summary">計画時に想定した行動結果と実際の結果のズレを履歴として保持し、再計画・適応を改善する「累積期待（accumulated expectations）」を、海上捜索救助と航空調査のシミュレーションで検証したプレプリント（arXiv:2612.38067 v1）を紹介します。</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">Bosai Tech Journal</p>
+        <p class="footer-meta">Disaster Tech × AI / ドローン / GIS・衛星 / ロボティクス</p>
+      </div>
+      <div class="footer-disclaimer">
+        <p class="disclaimer-title">免責事項（重要）</p>
+        <p class="disclaimer-text">
+          本サイトは海外の防災テクノロジーに関する一次情報の解説・調査を目的としたメディアであり、公的な防災・避難情報の代替ではありません。実際の災害時における避難行動や安全判断は、必ず気象庁およびお住まいの自治体が発表する公式情報を最優先にご確認ください。
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
