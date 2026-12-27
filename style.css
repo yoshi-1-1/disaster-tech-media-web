@@ -2198,6 +2198,9 @@ a.alert-item:focus-visible {
 
 .topic-index-link-wrap {
   margin: 0.45rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
   font-size: 0.84rem;
   line-height: 1.5;
 }
