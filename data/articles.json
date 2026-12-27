@@ -1,5 +1,36 @@
 [
   {
+    "id": "article-010",
+    "slug": "article-010-uganda-forecast-triggered-flood-anticipatory-action",
+    "title": "「24時間39mm・対象域20%超」の予測閾値で発災前に資金・避難を発動：ウガンダ・カセセ郡の洪水事前行動（AAP）運用事例",
+    "date": "2026-12-27",
+    "published": "2026-12-27T00:56:00+00:00",
+    "category": "AI・予測",
+    "tags": [
+      "防災テック",
+      "AI・予測",
+      "洪水",
+      "早期警戒",
+      "事前行動",
+      "Forecast-based Action",
+      "PreventionWeb"
+    ],
+    "summary": "ウガンダ気象局の豪雨予測が「対象地域の20%超で24時間降水量39mm超」の閾値を上回ったことを引き金に、洪水発生前に37万6,742ユーロを拠出して警報配信・事前避難支援・現金給付・移動診療を実施したカセセ郡の事前行動計画（AAP）実運用事例（PreventionWeb掲載）を整理します。",
+    "highlights": [
+      "ウガンダ気象局の予測が「対象地域の20%超で24時間降水量39mm超」の起動閾値に達したことを受け、2026年10月14〜20日に河川洪水の事前行動計画（AAP）を発動。",
+      "WAHAFA資金から376,742ユーロを拠出し、複数チャネル警報配信・住民/家畜/家財の避難支援・発災前現金給付・衛生キット配布・移動診療所を自治体・水環境省と連携実施。",
+      "対象世帯数・実測降水量・対照群比較による被害軽減額などの定量的事後評価は一次ソースに未記載。"
+    ],
+    "source_name": "PreventionWeb (UNDRR) / Action Against Hunger",
+    "source_url": "https://www.preventionweb.net/news/acting-disaster-strikes-how-anticipatory-action-protecting-communities-floods-uganda",
+    "include_jp_context": true,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false,
+    "source_type": "実運用"
+  },
+  {
     "id": "article-009",
     "slug": "article-009-great-lakes-compound-flood-model",
     "title": "沿岸・外水・内水の3種洪水を同時評価する複合洪水モデル：ミシガン大学ら、参加型GISで排水データ不足を補完（Natural Hazards掲載）",
