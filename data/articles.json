@@ -1,5 +1,36 @@
 [
   {
+    "id": "article-011",
+    "slug": "article-011-acaps-afghanistan-flood-warning-last-mile",
+    "title": "洪水警報が「数分前・非公式」に留まる現実と要配慮者格差：ACAPS、アフガニスタン4州269名調査でラストマイル課題を整理",
+    "date": "2026-12-28",
+    "published": "2026-12-28T03:30:00+00:00",
+    "category": "AI・予測",
+    "tags": [
+      "防災テック",
+      "AI・予測",
+      "洪水",
+      "早期警戒",
+      "ラストマイル",
+      "避難支援",
+      "PreventionWeb"
+    ],
+    "summary": "国際人道分析機関ACAPSがアフガニスタン洪水多発4州で実施した住民調査（2026年9月・269名参加）と32団体アンケートをもとに、非公式・直前（数時間〜数分前）に偏る洪水警報の現状や、女性・高齢者・障害者・避難民への到達格差、実効的なラストマイル対策の提言（PreventionWeb掲載）を整理します。",
+    "highlights": [
+      "バードギース・バルフ・ファーリヤーブ・サマンガーンの4州を対象に、専門家12名・WASHクラスター32団体・住民269名（27回のFGD・22件のKII）から実態を分析。",
+      "洪水警報は非公式経路が多く、到着が浸水の数時間〜数分前に留まり、女性・高齢者・障害のある人・避難民へ届きにくい構造的課題を特定。",
+      "長いリードタイムと複数チャネル配信、事前の移動手段・避難経路確保、心理社会的支援を提言（ACAPSレポートPDF全文の州別数値は未参照）。"
+    ],
+    "source_name": "PreventionWeb (UNDRR) / ACAPS",
+    "source_url": "https://www.preventionweb.net/publication/documents-and-publications/afghanistan-community-perspectives-early-flood-warning-and",
+    "include_jp_context": true,
+    "opinion_depth": 1,
+    "title_style": "descriptive",
+    "featured": false,
+    "is_sample": false,
+    "source_type": "実運用"
+  },
+  {
     "id": "article-010",
     "slug": "article-010-uganda-forecast-triggered-flood-anticipatory-action",
     "title": "「24時間39mm・対象域20%超」の予測閾値で発災前に資金・避難を発動：ウガンダ・カセセ郡の洪水事前行動（AAP）運用事例",

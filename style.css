@@ -2326,3 +2326,65 @@ a.alert-item:focus-visible {
   color: var(--color-accent-ink);
   text-decoration: underline;
 }
+
+.topics-index-section {
+  margin-top: 1.65rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--color-border);
+  min-width: 0;
+}
+
+.topics-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.topic-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.topic-overview-title {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.48;
+  font-weight: 800;
+}
+
+.topic-overview-title a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.topic-overview-title a:hover,
+.topic-overview-title a:focus-visible {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.topic-overview-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.62;
+  color: var(--color-ink-secondary);
+}
+
+.topic-overview-footer {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .topics-index-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
