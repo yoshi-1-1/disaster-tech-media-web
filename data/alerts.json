@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T01:03:15.705207+00:00",
+  "updated_at": "2027-01-01T09:03:56.783415+00:00",
   "sources": [
     "気象庁（地震・火山）",
     "気象庁（気象警報・注意報等）"
@@ -7,303 +7,303 @@
   "count": 30,
   "alerts": [
     {
-      "id": "jma-oper/xml/data/20270101010203_0_VPWW53_150000.xml",
+      "id": "jma-oper/xml/data/20270101085823_0_VPWW53_100000.xml",
       "type": "気象警報",
       "severity": "red",
       "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【新潟県気象警報・注意報】下越、佐渡では、暴風雪に警戒してください。新潟県では、高波に警戒してください。",
-      "occurred_at": "2027-01-01T01:02:01+00:00",
+      "summary": "【群馬県気象警報・注意報】北部では、大雪に警戒してください。",
+      "occurred_at": "2027-01-01T08:58:22+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101010203_0_VPWW54_150000.xml",
+      "id": "jma-oper/xml/data/20270101085823_0_VPWW54_100000.xml",
       "type": "気象警報",
       "severity": "orange",
       "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【新潟県気象警報・注意報】下越、佐渡では、暴風雪に警戒してください。新潟県では、高波に警戒してください。",
-      "occurred_at": "2027-01-01T01:02:01+00:00",
+      "summary": "【群馬県気象警報・注意報】北部では、大雪に警戒してください。",
+      "occurred_at": "2027-01-01T08:58:22+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101005429_0_VPWW53_070000.xml",
-      "type": "気象警報",
-      "severity": "red",
-      "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【福島県気象警報・注意報】福島県では、風雪や高波に注意してください。会津では、大雪や電線等への着雪に注意してください。",
-      "occurred_at": "2027-01-01T00:54:27+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101005429_0_VPWW54_070000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【福島県気象警報・注意報】福島県では、風雪や高波に注意してください。会津では、大雪や電線等への着雪に注意してください。",
-      "occurred_at": "2027-01-01T00:54:27+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101005419_0_VPWW60_070000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（大雪）",
-      "summary": "【福島県大雪警報・注意報】会津では、大雪に注意してください。",
-      "occurred_at": "2027-01-01T00:54:18+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101005419_0_VPWW61_070000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（その他注意報）",
-      "summary": "【福島県着雪注意報】会津では、電線等への着雪に注意してください。",
-      "occurred_at": "2027-01-01T00:54:18+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101005130_0_VPWW53_015000.xml",
-      "type": "気象警報",
-      "severity": "red",
-      "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【胆振・日高地方気象警報・注意報】日高地方では、暴風雪に警戒してください。",
-      "occurred_at": "2027-01-01T00:51:28+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101005129_0_VPWW54_015000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【胆振・日高地方気象警報・注意報】日高地方では、暴風雪に警戒してください。",
-      "occurred_at": "2027-01-01T00:51:28+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101005127_0_VPWW58_015000.xml",
+      "id": "jma-oper/xml/data/20270101085815_0_VPWW58_100000.xml",
       "type": "気象警報",
       "severity": "orange",
       "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
-      "summary": "【胆振・日高地方暴風（雪）警報・注意報】日高地方では、暴風雪に警戒してください。",
-      "occurred_at": "2027-01-01T00:51:26+00:00",
+      "summary": "【群馬県暴風（雪）警報・注意報】注意報を解除します。",
+      "occurred_at": "2027-01-01T08:58:14+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101005127_0_VPWW59_015000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（波浪）",
-      "summary": "【胆振・日高地方波浪警報・注意報】胆振、日高地方では、高波に注意してください。",
-      "occurred_at": "2027-01-01T00:51:26+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101005116_0_VPWW53_340000.xml",
+      "id": "jma-oper/xml/data/20270101085233_0_VPWW53_350000.xml",
       "type": "気象警報",
       "severity": "red",
       "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【広島県気象警報・注意報】南部では、風雪に注意してください。広島県では、大雪や高波、落雷、電線等への着雪に注意してください。",
-      "occurred_at": "2027-01-01T00:51:14+00:00",
+      "summary": "【山口県気象警報・注意報】山口県では、風雪や高波に注意してください。",
+      "occurred_at": "2027-01-01T08:52:32+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101005116_0_VPWW54_340000.xml",
+      "id": "jma-oper/xml/data/20270101085233_0_VPWW54_350000.xml",
       "type": "気象警報",
       "severity": "orange",
       "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【広島県気象警報・注意報】南部では、風雪に注意してください。広島県では、大雪や高波、落雷、電線等への着雪に注意してください。",
-      "occurred_at": "2027-01-01T00:51:14+00:00",
+      "summary": "【山口県気象警報・注意報】山口県では、風雪や高波に注意してください。",
+      "occurred_at": "2027-01-01T08:52:32+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101005111_0_VPWW60_340000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（大雪）",
-      "summary": "【広島県大雪警報・注意報】広島県では、大雪に注意してください。",
-      "occurred_at": "2027-01-01T00:51:10+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101005111_0_VPWW61_340000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（その他注意報）",
-      "summary": "【広島県雷・着雪注意報】広島県では、落雷や電線等への着雪に注意してください。",
-      "occurred_at": "2027-01-01T00:51:10+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004850_0_VPWW53_310000.xml",
-      "type": "気象警報",
-      "severity": "red",
-      "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【鳥取県気象警報・注意報】鳥取県では、高波に警戒してください。",
-      "occurred_at": "2027-01-01T00:48:49+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004850_0_VPWW54_310000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【鳥取県気象警報・注意報】鳥取県では、高波に警戒してください。",
-      "occurred_at": "2027-01-01T00:48:49+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004835_0_VPWW61_310000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（その他注意報）",
-      "summary": "【鳥取県雷・なだれ・着雪注意報】鳥取県では、落雷やなだれ、電線等への着雪に注意してください。",
-      "occurred_at": "2027-01-01T00:48:34+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004835_0_VPWW60_310000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（大雪）",
-      "summary": "【鳥取県大雪警報・注意報】鳥取県では、大雪に注意してください。",
-      "occurred_at": "2027-01-01T00:48:34+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004835_0_VPWW59_310000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（波浪）",
-      "summary": "【鳥取県波浪警報・注意報】鳥取県では、高波に警戒してください。",
-      "occurred_at": "2027-01-01T00:48:34+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004510_0_VPWW53_290000.xml",
-      "type": "気象警報",
-      "severity": "red",
-      "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【奈良県気象警報・注意報】北部では、強風に注意してください。南部では、風雪に注意してください。奈良県では、落雷に注意してください。",
-      "occurred_at": "2027-01-01T00:45:08+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004510_0_VPWW54_290000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【奈良県気象警報・注意報】北部では、強風に注意してください。南部では、風雪に注意してください。奈良県では、落雷に注意してください。",
-      "occurred_at": "2027-01-01T00:45:08+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004506_0_VPWW61_290000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｒ０６）（その他注意報）",
-      "summary": "【奈良県雷注意報】奈良県では、落雷に注意してください。",
-      "occurred_at": "2027-01-01T00:45:05+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101004506_0_VPWW58_290000.xml",
+      "id": "jma-oper/xml/data/20270101085224_0_VPWW58_350000.xml",
       "type": "気象警報",
       "severity": "orange",
       "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
-      "summary": "【奈良県暴風（雪）警報・注意報】北部では、強風に注意してください。南部では、風雪に注意してください。",
-      "occurred_at": "2027-01-01T00:45:05+00:00",
+      "summary": "【山口県暴風（雪）警報・注意報】山口県では、風雪に注意してください。",
+      "occurred_at": "2027-01-01T08:52:23+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101003921_0_VPWW53_450000.xml",
-      "type": "気象警報",
-      "severity": "red",
-      "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【宮崎県気象警報・注意報】南部平野部、北部平野部、南部山沿いでは、強風に注意してください。",
-      "occurred_at": "2027-01-01T00:39:20+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101003921_0_VPWW54_450000.xml",
-      "type": "気象警報",
-      "severity": "orange",
-      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【宮崎県気象警報・注意報】南部平野部、北部平野部、南部山沿いでは、強風に注意してください。",
-      "occurred_at": "2027-01-01T00:39:20+00:00",
-      "url": "https://www.jma.go.jp/bosai/warning/",
-      "source": "気象庁"
-    },
-    {
-      "id": "jma-oper/xml/data/20270101003911_0_VPWW59_450000.xml",
+      "id": "jma-oper/xml/data/20270101085224_0_VPWW59_350000.xml",
       "type": "気象警報",
       "severity": "orange",
       "title": "【気象警報】気象警報・注意報（Ｒ０６）（波浪）",
-      "summary": "【宮崎県波浪警報・注意報】注意報を解除します。",
-      "occurred_at": "2027-01-01T00:39:11+00:00",
+      "summary": "【山口県波浪警報・注意報】山口県では、高波に注意してください。",
+      "occurred_at": "2027-01-01T08:52:23+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101003837_0_VPWW53_460040.xml",
+      "id": "jma-oper/xml/data/20270101085120_0_VPWW53_340000.xml",
       "type": "気象警報",
       "severity": "red",
       "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、高波に警戒してください。",
-      "occurred_at": "2027-01-01T00:38:36+00:00",
+      "summary": "【広島県気象警報・注意報】広島県では、大雪やなだれ、電線等への着雪に注意してください。",
+      "occurred_at": "2027-01-01T08:51:18+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101003837_0_VPWW54_460040.xml",
+      "id": "jma-oper/xml/data/20270101085120_0_VPWW54_340000.xml",
       "type": "気象警報",
       "severity": "orange",
       "title": "【気象警報】気象警報・注意報（Ｈ２７）",
-      "summary": "【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、高波に警戒してください。",
-      "occurred_at": "2027-01-01T00:38:36+00:00",
+      "summary": "【広島県気象警報・注意報】広島県では、大雪やなだれ、電線等への着雪に注意してください。",
+      "occurred_at": "2027-01-01T08:51:18+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101003823_0_VPWW59_460040.xml",
+      "id": "jma-oper/xml/data/20270101085021_0_VPWW58_340000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
+      "summary": "【広島県暴風（雪）警報・注意報】注意報を解除します。",
+      "occurred_at": "2027-01-01T08:50:20+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101085021_0_VPWW61_340000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（その他注意報）",
+      "summary": "【広島県雷・なだれ・着雪注意報】広島県では、なだれや電線等への着雪に注意してください。",
+      "occurred_at": "2027-01-01T08:50:20+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101085021_0_VPWW59_340000.xml",
       "type": "気象警報",
       "severity": "orange",
       "title": "【気象警報】気象警報・注意報（Ｒ０６）（波浪）",
-      "summary": "【奄美地方（鹿児島県）波浪警報・注意報】奄美地方では、高波に警戒してください。",
-      "occurred_at": "2027-01-01T00:38:22+00:00",
+      "summary": "【広島県波浪警報・注意報】注意報を解除します。",
+      "occurred_at": "2027-01-01T08:50:20+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
       "source": "気象庁"
     },
     {
-      "id": "jma-oper/xml/data/20270101003707_0_VPWW53_300000.xml",
+      "id": "jma-oper/xml/data/20270101084656_0_VPWW53_330000.xml",
       "type": "気象警報",
       "severity": "red",
       "title": "【気象警報】気象特別警報・警報・注意報",
-      "summary": "【和歌山県気象警報・注意報】和歌山県では、強風や落雷に注意してください。南部では、高波に注意してください。",
-      "occurred_at": "2027-01-01T00:37:05+00:00",
+      "summary": "【岡山県気象警報・注意報】北部では、大雪や落雷、なだれ、電線等への着雪に注意してください。",
+      "occurred_at": "2027-01-01T08:46:55+00:00",
       "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084655_0_VPWW54_330000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
+      "summary": "【岡山県気象警報・注意報】北部では、大雪や落雷、なだれ、電線等への着雪に注意してください。",
+      "occurred_at": "2027-01-01T08:46:55+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084429_0_VPWW53_330000.xml",
+      "type": "気象警報",
+      "severity": "red",
+      "title": "【気象警報】気象特別警報・警報・注意報",
+      "summary": "【岡山県気象警報・注意報】北部では、大雪や落雷、なだれ、電線等への着雪に注意してください。",
+      "occurred_at": "2027-01-01T08:44:28+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084429_0_VPWW54_330000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
+      "summary": "【岡山県気象警報・注意報】北部では、大雪や落雷、なだれ、電線等への着雪に注意してください。",
+      "occurred_at": "2027-01-01T08:44:28+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084419_0_VPWW58_330000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
+      "summary": "【岡山県暴風（雪）警報・注意報】注意報を解除します。",
+      "occurred_at": "2027-01-01T08:44:18+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084419_0_VPWW59_330000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（波浪）",
+      "summary": "【岡山県波浪警報・注意報】注意報を解除します。",
+      "occurred_at": "2027-01-01T08:44:18+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084116_0_VPWW53_060000.xml",
+      "type": "気象警報",
+      "severity": "red",
+      "title": "【気象警報】気象特別警報・警報・注意報",
+      "summary": "【山形県気象警報・注意報】庄内では、暴風雪に警戒してください。山形県では、高波に警戒してください。",
+      "occurred_at": "2027-01-01T08:41:14+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084116_0_VPWW54_060000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
+      "summary": "【山形県気象警報・注意報】庄内では、暴風雪に警戒してください。山形県では、高波に警戒してください。",
+      "occurred_at": "2027-01-01T08:41:14+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084036_0_VPWW60_060000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（大雪）",
+      "summary": "【山形県大雪警報・注意報】村山、置賜、最上では、大雪に注意してください。",
+      "occurred_at": "2027-01-01T08:40:36+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084036_0_VPWW61_060000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（その他注意報）",
+      "summary": "【山形県雷・着雪注意報】山形県では、落雷に注意してください。村山、置賜、最上では、電線等への着雪に注意してください。",
+      "occurred_at": "2027-01-01T08:40:36+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101084036_0_VPWW58_060000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
+      "summary": "【山形県暴風（雪）警報・注意報】庄内では、暴風雪に警戒してください。",
+      "occurred_at": "2027-01-01T08:40:36+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101083904_0_VPWW53_300000.xml",
+      "type": "気象警報",
+      "severity": "red",
+      "title": "【気象警報】気象特別警報・警報・注意報",
+      "summary": "【和歌山県気象警報・注意報】南部では、強風や高波に注意してください。北部では、風雪に注意してください。",
+      "occurred_at": "2027-01-01T08:39:02+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101083904_0_VPWW54_300000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
+      "summary": "【和歌山県気象警報・注意報】南部では、強風や高波に注意してください。北部では、風雪に注意してください。",
+      "occurred_at": "2027-01-01T08:39:02+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101083850_0_VPWW58_300000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
+      "summary": "【和歌山県暴風（雪）警報・注意報】南部では、強風に注意してください。北部では、風雪に注意してください。",
+      "occurred_at": "2027-01-01T08:38:49+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101081116_0_VPWW53_230000.xml",
+      "type": "気象警報",
+      "severity": "red",
+      "title": "【気象警報】気象特別警報・警報・注意報",
+      "summary": "【愛知県気象警報・注意報】愛知県では、強風や高波に注意してください。",
+      "occurred_at": "2027-01-01T08:11:14+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101081116_0_VPWW54_230000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｈ２７）",
+      "summary": "【愛知県気象警報・注意報】愛知県では、強風や高波に注意してください。",
+      "occurred_at": "2027-01-01T08:11:14+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101081040_0_VPWW58_230000.xml",
+      "type": "気象警報",
+      "severity": "orange",
+      "title": "【気象警報】気象警報・注意報（Ｒ０６）（暴風）",
+      "summary": "【愛知県暴風（雪）警報・注意報】愛知県では、強風に注意してください。",
+      "occurred_at": "2027-01-01T08:10:39+00:00",
+      "url": "https://www.jma.go.jp/bosai/warning/",
+      "source": "気象庁"
+    },
+    {
+      "id": "jma-oper/xml/data/20270101080708_0_VPZJ51_010000.xml",
+      "type": "防災情報",
+      "severity": "green",
+      "title": "【防災情報】全般気象解説情報",
+      "summary": "【全般気象解説情報（暴風雪・高波・大雪）】日本付近は３日にかけて強い冬型の気圧配置となる見込みです。このため、北日本から西日本では、大荒れや大しけとなる所があ…",
+      "occurred_at": "2027-01-01T08:07:07+00:00",
+      "url": "https://www.jma.go.jp/bosai/",
       "source": "気象庁"
     }
   ]
